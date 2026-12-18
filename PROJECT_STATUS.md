@@ -22,8 +22,9 @@
 | `curl --fail-with-body --silent --show-error http://127.0.0.1:4310/api/health` and the same path on port 5173 | Exit 7. Neither server could listen. |
 | `SYNORA_CHROMIUM_EXECUTABLE='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' npm run test:e2e` | Exit 1. Chrome aborted during launch before navigation. |
 | `git init -b main` in the project directory | Exit 1. Sandbox denied creation of `.git`. Git staging and inspection use a temporary checkout. |
+| `git diff --cached --check` and `gitleaks git --staged --redact` in the temporary snapshot | Exit 0. No whitespace errors or secret findings. Reviewed all 32 staged paths and matched their bytes against the workspace. `.env.example` was the only environment file in scope. |
 
-GitHub's [main branch](https://github.com/roy-tirtha/Synora/tree/main) is the publication target. Standard CLI DNS for GitHub was unavailable, so synchronization uses the GitHub connector when available. Use the observed branch head as the publication evidence. The project directory remains separate from Git metadata in this session.
+The CLI `git push -u origin main` exited 128 with `Could not resolve host: github.com`. GitHub's connector initialized `main` with the [compliance milestone](https://github.com/roy-tirtha/Synora/commit/1011304532bcab3314933a4069ae403c46aa2056) and fast-forwarded to the [foundation milestone](https://github.com/roy-tirtha/Synora/commit/cbd6b70f589ac052f24beaae7a2253fba2b483a1). An independent compare confirmed that `main` matched the foundation commit before this status update. The foundation tree `6904842d6421612c6c0993ca6c671407c4c66522` matched the isolated local commit `b55cf2e853ebf9312bbc16a40cc97398a0e62fee`. The project directory has no local Git metadata. Start continued work from a checkout of [GitHub main](https://github.com/roy-tirtha/Synora/tree/main) when Git access is available.
 
 ## Next authorized checkpoint
 
