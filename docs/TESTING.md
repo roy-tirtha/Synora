@@ -23,7 +23,7 @@ curl --fail-with-body --silent --show-error http://127.0.0.1:4310/api/health
 
 Run curl from a second terminal. The health response proves that the Synora process can serve requests. It identifies the Geniffy integration as pending.
 
-For browser evidence, run `npm run dev:api` and `npm run dev:web` in separate terminals. Install Playwright's Chromium once with `npx playwright install chromium`, then run `npm run test:e2e`. A local Chromium-based browser can be selected with `SYNORA_CHROMIUM_EXECUTABLE`. The smoke observes a real browser response to `/api/health` and expects the page to show the connected state.
+For browser evidence, run `npm run dev:api` and `npm run dev:web` in separate terminals. Install Playwright's Chromium once with `npx playwright install chromium`, then run `npm run test:e2e`. A local Chromium-based browser can be selected with `SYNORA_CHROMIUM_EXECUTABLE`. The smoke observes the app's `/api/health` response, fetches and validates the live health payload from the browser page, and expects the page to show the connected state.
 
 Inspect the staged path list and diff, and scan the intended source with a redacting secret scanner such as Gitleaks. Keep build output, browser caches, logs, credentials, and local configuration out of version control.
 

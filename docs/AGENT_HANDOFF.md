@@ -1,5 +1,9 @@
 # Cross-agent handoff
 
+## Latest checkpoint: Phase 01.5
+
+The existing project directory now has a valid local `main` checkout tracking `origin/main`. All 32 published files matched local bytes before Git metadata was attached. In a loopback-capable run, the API and Vite started, direct and proxied `GET /api/health` returned HTTP 200 with Geniffy marked `not-integrated`, and the Chrome browser smoke passed after a response-body timing fix in `tests/e2e/health.mjs`. Typecheck, lint, 16 tests, and production build passed. See [the checkpoint](../PROJECT_STATUS.md) for the recorded base commit and commands. Do not start Phase 02 without developer authorization.
+
 ## Done
 
 Phase 01 defines Synora as a Path 2 shared-memory workflow for PS-05. The source lives in `apps/api`, `apps/web`, and `packages/contracts`. Read [the checkpoint](../PROJECT_STATUS.md) for verification and remote state, [the registry](REQUIREMENTS.md) for scope and evidence, and [the Geniffy integration notes](GENIFFY_INTEGRATION.md) before adding a client.

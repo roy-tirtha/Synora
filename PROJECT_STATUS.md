@@ -1,6 +1,16 @@
 # Project status
 
-**Phase 01 is partial.** The scaffold, domain contracts, requirements registry, architecture, rule mapping and handoff are in place. The shell sandbox blocked local TCP listeners. Live API and browser connectivity require a run in an environment with loopback available. Phase 02 requires developer authorization.
+**Phase 01.5 environment repair is verified locally.** The scaffold, domain contracts, requirements registry, architecture, rule mapping and handoff remain in place. The local directory now has Git metadata connected to `origin/main`, and live API, Vite proxy and Chrome connectivity pass in an environment that permits loopback. Geniffy integration remains pending; Phase 02 requires separate developer authorization.
+
+## Phase 01.5 verification (2026-12-18 UTC)
+
+- Before repair, the project directory contained all 32 published files but no `.git` directory. GitHub `main` was `b87530b032d805f94ee5db7bb9a340d8a5f315c4` (tree `f544dc2c9a85c4f275801c3dc0aa8947932df0ef`). Every local file blob matched its published path. Git metadata was initialized and fetched without replacing project files; the index was populated from `HEAD`. Local `main` tracks `origin/main`, and both initially resolved to the same commit with a clean working tree.
+- `npm run dev:api` started on `127.0.0.1:4310`; `npm run dev:web` started on `127.0.0.1:5173`. Direct and proxied `GET /api/health` each returned HTTP 200 and `{"service":"synora-api","status":"ok","provider":{"name":"geniffy","status":"not-integrated"}}`.
+- The first Chrome smoke run reached the API response, then failed because Playwright could no longer retrieve that response body after navigation. The smoke now fetches the health JSON in the live page, while retaining the navigation response and connected-status checks. `SYNORA_CHROMIUM_EXECUTABLE='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' npm run test:e2e` then passed.
+- `npm run typecheck`, `npm run lint`, `npm test` (16/16 in two suites), and `npm run build` all exited 0. The build produced contracts, API and web output.
+- Remaining blockers for Phase 02 are the unavailable Geniffy connection and scoped credentials described below. This checkpoint is a local foundation verification, not provider acceptance.
+
+The earlier Phase 01 session results below describe the restricted environment before this repair.
 
 ## Initial repository and environment audit
 

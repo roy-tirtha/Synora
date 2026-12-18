@@ -18,7 +18,12 @@ try {
   ])
   assert.equal(document?.status(), 200)
   assert.equal(response.status(), 200)
-  assert.ok(isHealthResponse(await response.json()), 'Expected a valid live API response')
+  const browserHealth = await page.evaluate(async (path) => {
+    const result = await fetch(path)
+    return { status: result.status, body: await result.json() }
+  }, HEALTH_PATH)
+  assert.equal(browserHealth.status, 200)
+  assert.ok(isHealthResponse(browserHealth.body), 'Expected a valid live API response')
   const status = page.getByRole('status').filter({ hasText: 'Synora API connected.' })
   await status.waitFor({ timeout: 10_000 })
   console.log('PASS Browser → Vite proxy → live Synora API')
