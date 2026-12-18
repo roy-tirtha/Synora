@@ -1,0 +1,32 @@
+{
+  "name": "synora",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.18.0",
+    "npm": ">=10"
+  },
+  "scripts": {
+    "dev:api": "npm run build -w @synora/contracts && npm run dev -w @synora/api",
+    "dev:web": "npm run build -w @synora/contracts && npm run dev -w @synora/web",
+    "start": "npm run start -w @synora/api",
+    "build": "npm run build -w @synora/contracts && npm run build -w @synora/api && npm run build -w @synora/web",
+    "typecheck": "npm run build -w @synora/contracts && npm run typecheck -w @synora/api && npm run typecheck -w @synora/web",
+    "lint": "oxlint apps packages tests vitest.config.ts",
+    "test": "npm run build -w @synora/contracts && vitest run",
+    "test:e2e": "node tests/e2e/health.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "oxlint": "1.83.0",
+    "playwright": "1.64.1",
+    "typescript": "5.9.3",
+    "vitest": "3.2.7",
+    "vite": "6.4.6"
+  }
+}
