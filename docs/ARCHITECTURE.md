@@ -50,3 +50,7 @@ flowchart LR
 The app and connected agents must target the same project space. Current provider docs distinguish dedicated project-scoped keys and other team routing modes. Confirm the deployed account behavior before declaring interoperability. Synora must never infer scope from a recalled note or an untrusted request. If Geniffy is down, API liveness remains observable and memory actions report unavailable. Test doubles live in test code only.
 
 Potential future routes include project-scoped briefing, memory list/search, correction, handoff creation and acknowledgement, and activity reads. HTTP routes and persistence choices are implementation proposals pending real provider behavior and authorized scope.
+
+## Phase 02 backend boundary
+
+The [Geniffy client](../apps/api/src/geniffy.ts) runs on Node and binds each instance to the server-configured space. The [read-only diagnostic](../apps/api/src/geniffy-check.ts) verifies identity, scope and operation availability outside the browser. Review decisions stay with the human reviewer in the provider UI. The health route continues to report browser-to-Synora liveness. Provider readiness is checked by the diagnostic.

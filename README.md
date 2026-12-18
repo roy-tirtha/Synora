@@ -4,7 +4,7 @@ Synora is a shared project memory and handoff layer for coding agents. It is Tir
 
 ## Phase 01 foundation
 
-The runnable scaffold serves an unstyled React connectivity page and a Node.js HTTP health endpoint. The health response reports API liveness and Geniffy as `not-integrated`. [Geniffy integration design](docs/GENIFFY_INTEGRATION.md) maps the documented MCP, agent plugins, and server APIs to the planned workflow. Development-time Geniffy MCP proof is pending.
+The runnable scaffold serves an unstyled React connectivity page and a Node.js HTTP health endpoint. The health response reports API liveness and Geniffy as `not-integrated`. [Geniffy integration](docs/GENIFFY_INTEGRATION.md) documents the [scoped backend adapter](apps/api/src/geniffy.ts), read-only credential diagnostics, and Codex and OpenCode MCP configuration. Authenticated cross-agent proof is pending.
 
 Use Node.js 22.18+ and npm 10+. From the repository root:
 

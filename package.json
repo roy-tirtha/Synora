@@ -19,6 +19,7 @@
     "typecheck": "npm run build -w @synora/contracts && npm run typecheck -w @synora/api && npm run typecheck -w @synora/web",
     "lint": "oxlint apps packages tests vitest.config.ts",
     "test": "npm run build -w @synora/contracts && vitest run",
+    "geniffy:check": "node --env-file-if-exists=.env apps/api/src/geniffy-check.ts",
     "test:e2e": "node tests/e2e/health.mjs"
   },
   "devDependencies": {

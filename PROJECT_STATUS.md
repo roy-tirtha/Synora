@@ -1,5 +1,18 @@
 # Project status
 
+**Phase 02 is partially verified.** The project-scoped Geniffy backend adapter, synthetic bug discovery, and independent OpenCode memory-off control are implemented. Phase 02 acceptance requires a live Codex-to-OpenCode handoff and human Review evidence. The credentials provisioned by the developer were absent from this running Codex process.
+
+## Phase 02 checkpoint (2026-12-19)
+
+- The starting tree was clean. Local `HEAD`, `origin/main`, and a direct GitHub ref lookup agreed at `b59f54185cc7612d10769bd967407754a3611f8f`.
+- The developer reported that the existing `synora` space returned five initial memories in an earlier Codex-key REST briefing. The current process independently retrieved Geniffy's public OpenAPI 1.0.0 schema (HTTP 200) and observed HTTP 401 from unauthenticated MCP initialization. The configured-space briefing and reconciliation await credential access.
+- The adapter handles scope verification, briefing, search, list, memory and source fetch, note capture, source status, correction, skills, sessions, and read-only Review. All three read-only diagnostic invocations stopped at `not-configured`. Capability and credential verification details are in [Geniffy integration](docs/GENIFFY_INTEGRATION.md).
+- Typecheck, lint, 26 Vitest tests, production build, and live direct API, Vite proxy, and Chrome smoke passed. The [synthetic discovery replay](tests/handoff/replay-discovery.mjs) verified two failed fixes and a 5/5 passing fix.
+- The independent OpenCode memory-off run passed 5/5 in 20.93 seconds with 7 steps and 11 tool calls. No shared context was recovered. See [Testing](docs/TESTING.md) for matched conditions, the missing memory-on measurements, and interpretation.
+- The installed Codex plugin remains unsigned in. The native key-backed connection recipe is recorded for Codex and OpenCode. Live memory writes, cross-client retrieval, human approval, and correction evidence remain pending. The [handoff](docs/AGENT_HANDOFF.md) records the exact launch fix and continuation.
+
+## Historical Phase 01.5 checkpoint
+
 **Phase 01.5 environment repair is verified locally.** The scaffold, domain contracts, requirements registry, architecture, rule mapping and handoff remain in place. The local directory now has Git metadata connected to `origin/main`, and live API, Vite proxy and Chrome connectivity pass in an environment that permits loopback. Geniffy integration remains pending; Phase 02 requires separate developer authorization.
 
 ## Phase 01.5 verification (2026-12-18 UTC)

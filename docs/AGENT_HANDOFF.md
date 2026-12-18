@@ -1,21 +1,22 @@
 # Cross-agent handoff
 
-## Latest checkpoint: Phase 01.5
+## Latest checkpoint
 
-The existing project directory now has a valid local `main` checkout tracking `origin/main`. All 32 published files matched local bytes before Git metadata was attached. In a loopback-capable run, the API and Vite started, direct and proxied `GET /api/health` returned HTTP 200 with Geniffy marked `not-integrated`, and the Chrome browser smoke passed after a response-body timing fix in `tests/e2e/health.mjs`. Typecheck, lint, 16 tests, and production build passed. See [the checkpoint](../PROJECT_STATUS.md) for the recorded base commit and commands. Do not start Phase 02 without developer authorization.
+Phase 02 local backend and control evidence are verified. The current Codex process lacks the existing scoped credentials. Launch fresh clients from environments that hold the appropriate keys. See [the checkpoint](../PROJECT_STATUS.md) and [the credential diagnosis](GENIFFY_INTEGRATION.md#credentials-and-process-inheritance).
 
 ## Done
 
-Phase 01 defines Synora as a Path 2 shared-memory workflow for PS-05. The source lives in `apps/api`, `apps/web`, and `packages/contracts`. Read [the checkpoint](../PROJECT_STATUS.md) for verification and remote state, [the registry](REQUIREMENTS.md) for scope and evidence, and [the Geniffy integration notes](GENIFFY_INTEGRATION.md) before adding a client.
-
-The current API exposes only `GET /api/health` on loopback. The Vite placeholder consumes and validates that route. The runtime health contract marks Geniffy as pending. Contracts for the remaining domain are proposals and do not imply functioning integrations.
+- The starting Phase 01.5 checkout matched GitHub at `b59f541`. The backend adapter and read-only diagnostic are implemented. Typecheck, lint, tests, build, and browser connectivity passed.
+- Codex reproduced the synthetic retry delay defect. Nullish coalescing still accepted invalid inputs. Numeric coercion plus clamping turned invalid input into valid-looking delays. Each attempt failed two tests. A nonnegative safe-integer guard passed all five tests. The decision is to accept whole nonnegative milliseconds without coercion and use 1,000 ms for invalid or absent values.
+- An isolated OpenCode control fixed the fixture and passed all five tests with shared memory disabled. [Control conditions and evidence](TESTING.md#phase-02-handoff-and-control).
 
 ## Next
 
-After Phase 02 authorization, use a developer-provisioned dedicated Geniffy project space. Verify explicit Geniffy MCP calls in Codex and OpenCode before writing the production memory adapter. Create a synthetic bug fixture with two observable failing approaches and a test-verified fix. Save the evidence and done/next/broken handoff with agent A. In a clean agent B session, use briefing and search to finish. Use the same fixture and task output criteria for the memory-off control.
-
-Use provider Review and correction for the first demo. Add in-app controls only after validating access, scope and provider response behavior. Maintain sanitized transcript evidence and the matrix as each live check runs.
+1. Start a fresh Codex CLI after loading the existing credentials into its launcher. Verify the Codex, OpenCode, and backend keys independently using the [read-only diagnostic](GENIFFY_INTEGRATION.md#credentials-and-process-inheritance). Discover authenticated MCP tools in both clients. Check current GitHub `main` and `PROJECT_STATUS.md` before reconciling the older provider briefing.
+2. In Codex, brief and search for prior attempts in the authorized `synora` space. Save the synthetic bug findings, test-verified decision and done/next/broken handoff. Record provider refs and verify the saved source is available.
+3. Start OpenCode with a clean copy of the two fixture files and the same prompt and model used in the control. Retrieve the prior work from Geniffy, edit the fixture and confirm all five tests pass. Record provider refs, step and call counts, elapsed time and any repeated attempts.
+4. In Geniffy Review, have a human approve a pending synthetic skill. Demonstrate a separate stale-memory correction and verify both its new recall and old history. Save the sanitized acceptance evidence to the repository and Geniffy, and verify the pushed SHA.
 
 ## Broken or pending
 
-The Phase 01 session has no callable Geniffy MCP connection or scoped credential in its process environment. The developer must provision the space and keys through local secret setup and enable Review there. Exact account and installed-client behavior needs live verification. Organizer deadline time and any private form addenda remain unverified. Antigravity and Grok Build are present as apps, but native integrations and CLI capability are unqualified. Dashboard design requires explicit approval.
+The three authenticated diagnostics stopped before making a provider request. Signed-in plugin behavior, native authenticated MCP discovery, shared context delivery, Review, correction, and the memory-on comparison are pending. The repository handoff is available while the provider handoff is blocked. Phase 03 and dashboard work remain gated.
