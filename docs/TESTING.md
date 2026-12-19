@@ -35,7 +35,7 @@ For memory comparisons, keep task prompt, target agent tooling, starting checkou
 
 ## Phase 02 adapter verification
 
-`npm test` runs the loopback route tests and the Geniffy transport tests. The adapter tests use a test-only fetch transport to exercise scope denial, project-bound payloads, retrieval and provenance, response-body timeout, Review reads, rate limits, and ambiguous writes. Use `npm run geniffy:check -- backend` for the authenticated read-only checks and repeat with the separate `codex` and `opencode` flags. The three diagnostics exited with `not-configured` in this checkpoint. Public schema and unauthenticated transport results are in [Geniffy integration](GENIFFY_INTEGRATION.md).
+`npm test` runs the loopback route tests and the Geniffy transport tests. The adapter tests use a test-only fetch transport to exercise scope denial, project-bound payloads, retrieval and provenance, response-body timeout, Review reads, rate limits, and ambiguous writes. Use `npm run geniffy:check -- backend` for the authenticated read-only checks and repeat with the separate `codex` and `opencode` flags. All three diagnostics exited 1 with `not-configured` before a provider request in the active environment and a child of the launcher. [Keychain and transport evidence](GENIFFY_INTEGRATION.md).
 
 The direct API and Vite proxy returned HTTP 200 on loopback. The Chrome smoke passed with the installed Chrome binary. Provider credentials and the API adapter are server-side. Scan the staged changes and the browser output separately.
 
