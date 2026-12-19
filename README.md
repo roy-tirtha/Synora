@@ -32,7 +32,7 @@ See [Testing](docs/TESTING.md) for the Playwright smoke check and compiled API s
 
 ## Phase 02 shared-memory proof
 
-Codex saved a tested retry-delay fix, two failed attempts and a continuation note in the scoped Synora space. A fresh OpenCode session retrieved the same provider source and passed all five tests. The matched memory-on run recovered the prior work and took 6.73 seconds longer than the memory-off run. Human Review approval and explicit correction are pending. [Integration](docs/GENIFFY_INTEGRATION.md), [comparison](docs/TESTING.md#phase-02-handoff-and-comparison), [sanitized events](docs/evidence/phase-02-handoff.json).
+Codex saved a tested retry-delay fix, two failed attempts and a continuation note in the scoped Synora space. A fresh OpenCode session retrieved the same provider source and passed all five tests. The matched memory-on run recovered the prior work and took 6.73 seconds longer than the memory-off run. The human-authorized synthetic correction is verified. Human Review awaits a pending skill finding in the scoped space. [Integration](docs/GENIFFY_INTEGRATION.md), [comparison](docs/TESTING.md#phase-02-handoff-and-comparison), [sanitized events](docs/evidence/phase-02-handoff.json).
 
 ## Project documentation
 

@@ -1,8 +1,12 @@
 # Project status
 
-**Phase 02 is partially verified. Human Review and explicit memory correction remain open.** Scoped authentication, native Codex and OpenCode calls, the real shared-memory handoff and the matched comparison are verified. Phase 03 and frontend design require explicit developer approval.
+**Phase 02 remains partially verified. The synthetic correction passed. Human Review remains open.**
 
-## Phase 02 verification (2026-12-19)
+Resumed from `14e91b8`. Geniffy marked memory `41895` struck after the developer-authorized scoped correction. REST and native MCP recall returned current replacement facts `42760` and `42761`. The developer found no scoped Review UI, and the public API exposes no documented setter for approval-first in the existing end-user space. The approved per-finding alternative awaits a genuine pending synthetic proposal and a subsequent item-specific human decision. [Review evidence and correction trail](docs/GENIFFY_INTEGRATION.md#human-review-and-correction).
+
+Vitest 4.1.12 cleared all three development audit entries. The scope checks for all three clients, 27 tests, typecheck, lint, build, fixture replay, loopback health and Chrome smoke passed. Full and production npm audits returned zero findings. [Test evidence](docs/TESTING.md).
+
+## Earlier Phase 02 verification at 14e91b8 (2026-12-19)
 
 - The clean local branch and a direct GitHub ref lookup matched `8811ac39c34b51b3f68ecb1ca3e39d16e634362a` at resumption. The existing, distinct Codex, OpenCode and backend credentials all passed the limited-scope REST checks and received HTTP 403 on the alternate-space control. Both native MCP clients used the dedicated Synora connection. [Credential and provider evidence](docs/GENIFFY_INTEGRATION.md).
 - Codex saved the verified retry guard, two failed approaches and the continuation note. Fresh OpenCode retrieved the exact source, skipped both failed approaches, applied the guard and passed 5/5. OpenCode also saved a provider acknowledgement. The backend fetched the learned Codex source independently. [Event order and references](docs/evidence/phase-02-handoff.json).
@@ -65,4 +69,4 @@ The CLI `git push -u origin main` exited 128 with `Could not resolve host: githu
 
 ## Next authorized checkpoint
 
-Finish the human Review and correction evidence in [the handoff](docs/AGENT_HANDOFF.md). Record the exact provider outcomes before accepting Phase 02.
+Finish the human Review evidence in [the handoff](docs/AGENT_HANDOFF.md). Record the exact provider outcomes before accepting Phase 02.
