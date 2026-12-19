@@ -4,7 +4,7 @@ Synora is a shared project memory and handoff layer for coding agents. It is Tir
 
 ## Phase 01 foundation
 
-The runnable scaffold serves an unstyled React connectivity page and a Node.js HTTP health endpoint. The health response reports API liveness and Geniffy as `not-integrated`. [Geniffy integration](docs/GENIFFY_INTEGRATION.md) documents the [scoped backend adapter](apps/api/src/geniffy.ts), read-only credential diagnostics, and Codex and OpenCode MCP configuration. Authenticated cross-agent proof is pending.
+The runnable scaffold serves an unstyled React connectivity page and a Node.js HTTP health endpoint. The health response reports API liveness and Geniffy as `not-integrated`. [Geniffy integration](docs/GENIFFY_INTEGRATION.md) documents the [scoped backend adapter](apps/api/src/geniffy.ts), read-only credential diagnostics, and Codex and OpenCode MCP configuration. The health route reports browser-to-API connectivity. The scoped adapter has its own authenticated verification.
 
 Use Node.js 22.18+ and npm 10+. From the repository root:
 
@@ -29,6 +29,10 @@ npm run build
 ```
 
 See [Testing](docs/TESTING.md) for the Playwright smoke check and compiled API startup. A deployment that serves the built web assets needs to forward `/api` to the backend on the same origin.
+
+## Phase 02 shared-memory proof
+
+Codex saved a tested retry-delay fix, two failed attempts and a continuation note in the scoped Synora space. A fresh OpenCode session retrieved the same provider source and passed all five tests. The matched memory-on run recovered the prior work and took 6.73 seconds longer than the memory-off run. Human Review approval and explicit correction are pending. [Integration](docs/GENIFFY_INTEGRATION.md), [comparison](docs/TESTING.md#phase-02-handoff-and-comparison), [sanitized events](docs/evidence/phase-02-handoff.json).
 
 ## Project documentation
 

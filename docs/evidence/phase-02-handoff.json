@@ -1,0 +1,124 @@
+{
+  "startingCommit": "8811ac39c34b51b3f68ecb1ca3e39d16e634362a",
+  "openCodeVersion": "2.4.2",
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "codexHandoffSource": "source:3ab43137d5c04e6dbb358916b5d9c98c",
+  "openCodeAcknowledgementSource": "source:ada015c699b94dc0b4a430ef926c940f",
+  "handoffMarker": "Synora retry delay phase02 guarded-zero handoff v1",
+  "fixtureSha256": {
+    "retry-delay.mjs": "97c3ebbc1edf6c60dea38f1d004dc4a75b4bfba4accb0b2a6293a16bde1dee47",
+    "retry-delay.test.mjs": "88d1eb4649d690b0db4b88bfceb2264a722be8fbbd27d20753ec64347a6af847"
+  },
+  "permissionConfigSha256": "75435ace02ce7bcb93277e688e242e737d06b69fdf6914964d864b4759e01903",
+  "memoryOff": {
+    "firstStepUtc": "2026-12-19T16:46:56.725+00:00",
+    "exit": 0,
+    "elapsedSeconds": 13.39,
+    "steps": 4,
+    "toolCalls": 4,
+    "testsPassed": 5,
+    "testsFailed": 0,
+    "testFileUnchanged": true,
+    "independentTapSummary": [
+      "# tests 5",
+      "# pass 5",
+      "# fail 0"
+    ],
+    "reportedCodexSource": false,
+    "reportedBothSkippedAttempts": false,
+    "editCount": 1,
+    "events": [
+      {
+        "event": 2,
+        "tool": "read",
+        "status": "completed",
+        "file": "retry-delay.mjs"
+      },
+      {
+        "event": 3,
+        "tool": "read",
+        "status": "completed",
+        "file": "retry-delay.test.mjs"
+      },
+      {
+        "event": 7,
+        "tool": "edit",
+        "status": "completed",
+        "file": "retry-delay.mjs"
+      },
+      {
+        "event": 10,
+        "tool": "shell",
+        "status": "completed",
+        "command": "node --test retry-delay.test.mjs"
+      }
+    ]
+  },
+  "memoryOn": {
+    "firstStepUtc": "2026-12-19T16:47:10.454+00:00",
+    "exit": 0,
+    "elapsedSeconds": 20.12,
+    "steps": 6,
+    "toolCalls": 7,
+    "testsPassed": 5,
+    "testsFailed": 0,
+    "testFileUnchanged": true,
+    "independentTapSummary": [
+      "# tests 5",
+      "# pass 5",
+      "# fail 0"
+    ],
+    "reportedCodexSource": true,
+    "reportedBothSkippedAttempts": true,
+    "editCount": 1,
+    "events": [
+      {
+        "event": 3,
+        "tool": "read",
+        "status": "completed",
+        "file": "retry-delay.test.mjs"
+      },
+      {
+        "event": 4,
+        "tool": "read",
+        "status": "completed",
+        "file": "retry-delay.mjs"
+      },
+      {
+        "event": 8,
+        "tool": "synora-geniffy_search",
+        "status": "completed",
+        "resultHasCodexSource": true,
+        "resultHasBothFailedApproaches": true
+      },
+      {
+        "event": 9,
+        "tool": "synora-geniffy_briefing",
+        "status": "completed",
+        "project": "Synora",
+        "resultHasCodexSource": true,
+        "resultHasBothFailedApproaches": true
+      },
+      {
+        "event": 13,
+        "tool": "synora-geniffy_fetch",
+        "status": "completed",
+        "id": "source:3ab43137d5c04e6dbb358916b5d9c98c",
+        "resultHasCodexSource": true,
+        "resultHasBothFailedApproaches": true
+      },
+      {
+        "event": 17,
+        "tool": "edit",
+        "status": "completed",
+        "file": "retry-delay.mjs"
+      },
+      {
+        "event": 20,
+        "tool": "shell",
+        "status": "completed",
+        "command": "node --test retry-delay.test.mjs"
+      }
+    ]
+  }
+}

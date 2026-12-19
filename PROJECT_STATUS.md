@@ -1,14 +1,18 @@
 # Project status
 
-**Phase 02 is partially verified. The dedicated Codex Geniffy bearer is invalid.** The backend and OpenCode keys passed live limited-scope REST checks and direct MCP discovery. Phase 02 acceptance still requires a dedicated Codex connection, a live cross-agent handoff, and human Review evidence.
+**Phase 02 is partially verified. Human Review and explicit memory correction remain open.** Scoped authentication, native Codex and OpenCode calls, the real shared-memory handoff and the matched comparison are verified. Phase 03 and frontend design require explicit developer approval.
 
-## Phase 02 bearer verification (2026-12-19)
+## Phase 02 verification (2026-12-19)
 
-- All four variables were present and `GENIFFY_SPACE` selected `synora`. Each inherited credential matched its login Keychain entry. Codex CLI 0.179.0 parsed the launcher's Streamable HTTP configuration with the documented URL and bearer environment reference.
-- `geniffy:check` passed for backend and OpenCode. Each was limited, could read `synora`, and received HTTP 403 for the alternate-space control read. Each briefing returned five memories. The Review read showed two waiting items and `reviewFirst: false`.
-- The Codex check exited 1 with `invalid-input`. Direct requests with the same bearer produced HTTP 401 from `/v1/me` and HTTP 401 with `invalid_token` during MCP initialization. The stored value fails Geniffy's documented key format. This establishes a token validity failure before authorization scope can be assessed.
-- The backend and OpenCode bearers each initialized MCP with HTTP 200, received HTTP 202 for the initialized notification, and discovered 15 tools with HTTP 200. A scoped MCP probe using only the OpenCode key also completed the task-cued briefing and search. Client-side OpenCode discovery is tracked separately.
-- Typecheck, lint, 26 tests, production build, the synthetic discovery replay, and redacted secret scans passed. The live handoff, memory-on comparison, human Review approval, and correction remain pending. Replace the Codex login Keychain entry with a dedicated key limited to `synora`, then start a fresh launcher session. See [integration evidence](docs/GENIFFY_INTEGRATION.md) and the [handoff](docs/AGENT_HANDOFF.md).
+- The clean local branch and a direct GitHub ref lookup matched `8811ac39c34b51b3f68ecb1ca3e39d16e634362a` at resumption. The existing, distinct Codex, OpenCode and backend credentials all passed the limited-scope REST checks and received HTTP 403 on the alternate-space control. Both native MCP clients used the dedicated Synora connection. [Credential and provider evidence](docs/GENIFFY_INTEGRATION.md).
+- Codex saved the verified retry guard, two failed approaches and the continuation note. Fresh OpenCode retrieved the exact source, skipped both failed approaches, applied the guard and passed 5/5. OpenCode also saved a provider acknowledgement. The backend fetched the learned Codex source independently. [Event order and references](docs/evidence/phase-02-handoff.json).
+- The matched memory-off run took 13.39 seconds, four steps and four tool calls. Memory on took 20.12 seconds, six steps and seven calls. Both passed 5/5 with no repeated edits. The memory-on run recovered the shared context and took 6.73 seconds longer on this fixture. [Comparison method](docs/TESTING.md#phase-02-handoff-and-comparison).
+- The React development placeholder, API and tests passed typecheck, lint, 27 Vitest tests, production build, direct and proxied HTTP health, and Playwright with Chrome. Gitleaks and the production-dependency npm audit were clean. Full npm audit reported development tooling advisories, including critical findings in the Vitest dependency graph. [Verification](docs/TESTING.md#phase-02-adapter-verification).
+- Review reported approval-first off and a learned skill with no reviewer timestamp. An explicit MCP correction attempt was stopped by the session's approval policy after the developer authorized the synthetic update. The already-superseded assertion and its original quote are still observable. [Human gates](docs/GENIFFY_INTEGRATION.md#human-review-and-correction).
+
+## Historical Phase 02 bearer checkpoint (2026-12-19)
+
+At `8811ac3`, the backend and OpenCode keys passed live scope checks and direct MCP discovery. The old Codex value returned HTTP 401 from REST and during MCP initialization. That checkpoint is preserved in Git history. The developer corrected the credential before this resumption.
 
 ## Earlier Phase 02 implementation checkpoint (2026-12-19)
 
@@ -59,4 +63,4 @@ The CLI `git push -u origin main` exited 128 with `Could not resolve host: githu
 
 ## Next authorized checkpoint
 
-Resume from [the cross-agent handoff](docs/AGENT_HANDOFF.md). Obtain a developer-authorized isolated project space, restricted credentials and access to Review, then prove the Geniffy flow across Codex and OpenCode. Confirm the two-person roster and the organizer's submission cutoff if relevant. The approved current UI is the connectivity placeholder. Final dashboard design is gated on explicit developer approval.
+Finish the human Review and correction evidence in [the handoff](docs/AGENT_HANDOFF.md). Record the exact provider outcomes before accepting Phase 02.

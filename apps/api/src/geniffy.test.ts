@@ -72,9 +72,9 @@ describe('Geniffy adapter with test transport', () => {
     await expect(client.remember(note)).resolves.toMatchObject({ provider: { status: 'reading' } })
     await expect(client.correct(7, 'Replacement.')).resolves.toMatchObject({ provider: { corrected: 7 } })
     expect(fetcher.mock.calls.slice(2).map(([, init]) => JSON.parse(String(init?.body)))).toEqual([
-      { cue: 'Phase 02', project: 'synora' },
+      { cue: 'Phase 02', project: 'Synora' },
       { q: 'test', limit: 10 },
-      { text: note.text, title: note.title, external_id: note.externalId, labels: { project: 'synora' } },
+      { text: note.text, title: note.title, external_id: note.externalId, labels: { project: 'Synora' } },
       { text: 'Replacement.' },
     ])
   })
@@ -84,8 +84,17 @@ describe('Geniffy adapter with test transport', () => {
     const client = await GeniffyClient.connect(env, undefined, { fetcher })
     await expect(client.review()).resolves.toMatchObject({ provider: { reviewFirst: true, waiting: 1 } })
     expect(fetcher.mock.calls[2]).toEqual([
-      'https://api.geniffy.com/v1/review?project=synora&limit=20', expect.objectContaining({ method: 'GET' }),
+      'https://api.geniffy.com/v1/review?project=Synora&limit=20', expect.objectContaining({ method: 'GET' }),
     ])
+  })
+
+  it('uses the configured project label without changing the space routing header', async () => {
+    const fetcher = scoped(json({ skills: [] }))
+    const client = await GeniffyClient.connect({ ...env, GENIFFY_PROJECT: 'Synthetic Project' }, undefined, { fetcher })
+    await client.skills()
+    const [url, init] = fetcher.mock.calls[2] ?? []
+    expect(url).toBe('https://api.geniffy.com/v1/skills?project=Synthetic+Project&limit=20')
+    expect(new Headers(init?.headers).get('x-geniffy-space')).toBe('synora')
   })
 
   it('reads a saved source page without treating it as a learned record', async () => {

@@ -1,24 +1,18 @@
 # Cross-agent handoff
 
-## Latest checkpoint
-
-Phase 02 has live read-only backend and OpenCode-key evidence. All three login Keychain entries matched the inherited values. Geniffy returned HTTP 401 to the dedicated Codex bearer on REST and `invalid_token` during MCP initialize. See [the checkpoint](../PROJECT_STATUS.md) and [the credential diagnosis](GENIFFY_INTEGRATION.md#credentials-and-process-inheritance).
-
 ## Done
 
-- The starting Phase 01.5 checkout matched GitHub at `b59f541`. The backend adapter and read-only diagnostic are implemented. Typecheck, lint, tests, build, and browser connectivity passed.
-- Codex reproduced the synthetic retry delay defect. Nullish coalescing still accepted invalid inputs. Numeric coercion plus clamping turned invalid input into valid-looking delays. Each attempt failed two tests. A nonnegative safe-integer guard passed all five tests. The decision is to accept whole nonnegative milliseconds without coercion and use 1,000 ms for invalid or absent values.
-- An isolated OpenCode control fixed the fixture and passed all five tests with shared memory disabled. [Control conditions and evidence](TESTING.md#phase-02-handoff-and-control).
-- Backend and OpenCode passed the REST checks in `synora` and each received HTTP 403 for the alternate-space read. Direct MCP discovery returned 15 tools for each of those two keys. The OpenCode bearer also completed a task-cued briefing and search over MCP. Codex parsed the documented dedicated config, but its own bearer failed validation.
-- Review reads returned two waiting items and approval-first was off. Human Review and correction evidence are pending.
+- Resumed from `8811ac3`. All three existing limited keys now authenticate, read `synora`, and receive HTTP 403 for the alternate-space control. The native Codex and OpenCode clients both used the dedicated provider. Backend project filtering now uses the case-sensitive `Synora` label.
+- Codex captured the tested decision, the two failed fixes, and the done/next/broken fixture handoff in Geniffy source `3ab43137d5c04e6dbb358916b5d9c98c`. A fresh OpenCode run retrieved the exact source and skipped the two failed approaches before applying the passing guard. OpenCode saved acknowledgement source `ada015c699b94dc0b4a430ef926c940f`. The backend independently verified the Codex source was learned and retrievable.
+- The bounded memory-off and memory-on runs both passed 5/5. Memory off used 13.39 seconds, four steps, and four calls. Memory on used 20.12 seconds, six steps, and seven calls, and recovered both failed fixes and their source. [Comparison and evidence](TESTING.md#phase-02-handoff-and-comparison).
+- Typecheck, lint, 27 Vitest tests, production build, direct API and Vite proxy health, Chrome smoke, and Gitleaks checks passed. Production npm audit was clean. Full npm audit reports critical and moderate findings in the test runner dependency graph. [Verification](TESTING.md#phase-02-adapter-verification).
 
 ## Next
 
-1. Update the login Keychain item `synora-geniffy-codex` for account `synora` with a Codex API key limited to `synora`. Start a fresh launcher session, verify the Codex key with the [read-only diagnostic](GENIFFY_INTEGRATION.md#credentials-and-process-inheritance), and verify native Codex discovery. Confirm OpenCode's native config discovery with its own key. Check current GitHub `main` and `PROJECT_STATUS.md` before reconciling the provider briefing.
-2. In Codex, brief and search for prior attempts in the authorized `synora` space. Save the synthetic bug findings, test-verified decision and done/next/broken handoff. Record provider refs and verify the saved source is available.
-3. Start OpenCode with a clean copy of the two fixture files and the same prompt and model used in the control. Retrieve the prior work from Geniffy, edit the fixture and confirm all five tests pass. Record provider refs, step and call counts, elapsed time and any repeated attempts.
-4. In Geniffy Review, have a human enable approval-first and approve a pending synthetic skill. Demonstrate a separate stale-memory correction and verify both its new recall and old history. Save the sanitized acceptance evidence to the repository and Geniffy, and verify the pushed SHA.
+1. A Synora space admin opens [Skills → Review](https://geniffy.com/app/skills) and enables **Approve everything first**. After the setting is verified, save a separate, verified synthetic skill. Capture the pending state and its absence from active recall, then capture the human decision and active skill recall. Record rejection behavior if tested.
+2. Complete the explicitly authorized correction of synthetic memory [41895](https://geniffy.com/app/memories?focus=41895), then compare active recall and the historical quote. The provider already superseded the assertion during ordinary learning. The dedicated MCP correction call hit the session approval boundary, so the explicit human action remains open.
+3. Record the Review and correction outcomes in the [integration evidence](GENIFFY_INTEGRATION.md), checkpoint and Geniffy status note. Commit the verified follow-up and compare GitHub’s branch SHA with the intended commit.
 
 ## Broken or pending
 
-The Codex credential failed provider authentication. Native client catalogs, Codex save, cross-agent recall, Review approval, correction, and the memory-on comparison remain pending. This repository records the handoff while the dedicated Codex session is blocked. Phase 03 and dashboard work remain gated.
+Human approval-first gating, approval, and explicit correction remain the Phase 02 acceptance blockers. Live skill `3138` is the earlier auto-learned comparison case and has no reviewer timestamp. The full dependency scan flags development tooling. Phase 03 and frontend design require explicit developer approval.

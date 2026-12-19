@@ -53,4 +53,4 @@ Potential future routes include project-scoped briefing, memory list/search, cor
 
 ## Phase 02 backend boundary
 
-The [Geniffy client](../apps/api/src/geniffy.ts) runs on Node and binds each instance to the server-configured space. The [read-only diagnostic](../apps/api/src/geniffy-check.ts) verifies identity, scope and operation availability outside the browser. Review decisions stay with the human reviewer in the provider UI. The health route continues to report browser-to-Synora liveness. Provider readiness is checked by the diagnostic.
+The [Geniffy client](../apps/api/src/geniffy.ts) runs on Node and binds each instance to the server-configured space and case-sensitive project label. The [read-only diagnostic](../apps/api/src/geniffy-check.ts) verifies identity, scope and operation availability outside the browser. Review decisions stay with the human reviewer in the provider UI. The health route continues to report browser-to-Synora liveness. Provider readiness is checked by the diagnostic.

@@ -165,14 +165,17 @@ function responseError(status: number, write: boolean, requestId?: string) {
 export class GeniffyClient {
   readonly connection: GeniffyResult<{ limited: true }>
   readonly #space: string
+  readonly #project: string
   readonly #send: ReturnType<typeof createTransport>
 
   private constructor(
     space: string,
+    project: string,
     connection: GeniffyResult<{ limited: true }>,
     send: ReturnType<typeof createTransport>,
   ) {
     this.#space = space
+    this.#project = project
     this.connection = connection
     this.#send = send
   }
@@ -185,8 +188,12 @@ export class GeniffyClient {
     const key = env[keyName]
     const space = env.GENIFFY_SPACE
     if (!key || !space) throw new GeniffyError('not-configured', `Set ${keyName} and GENIFFY_SPACE.`)
+    const project = env.GENIFFY_PROJECT ?? (space === 'synora' ? 'Synora' : space)
     if (!/^gnf_live_[A-Za-z0-9_-]+$/.test(key) || !SPACE_NAME.test(space)) {
       throw new GeniffyError('invalid-input', 'Invalid Geniffy credential or space format.')
+    }
+    if (!project.trim() || project.length > 128 || /\p{Cc}/u.test(project)) {
+      throw new GeniffyError('invalid-input', 'Invalid Geniffy project label.')
     }
     const send = createTransport(fetcher, key, space, inputInteger(timeoutMs, 1, 60_000))
     const connection = await send('GET', '/v1/me', (value) => {
@@ -197,7 +204,7 @@ export class GeniffyClient {
     })
     // Verify that the limited key works in the named data plane before allowing writes.
     await send('GET', '/v1/memories?limit=1', page)
-    return new GeniffyClient(space, connection, send)
+    return new GeniffyClient(space, project, connection, send)
   }
 
   async verifyScopeIsolation() {
@@ -221,7 +228,7 @@ export class GeniffyClient {
         lessons: rows(data.lessons),
         attempts: rows(data.attempts ?? []),
       }
-    }, { cue: inputText(cue, 4_000), project: this.#space })
+    }, { cue: inputText(cue, 4_000), project: this.#project })
   }
 
   search(query: string, limit = 10) {
@@ -265,7 +272,7 @@ export class GeniffyClient {
       text: inputText(note.text, 20_000),
       title: inputText(note.title, 300),
       external_id: inputText(note.externalId, 300),
-      labels: { project: this.#space },
+      labels: { project: this.#project },
     }, true)
   }
 
@@ -296,7 +303,7 @@ export class GeniffyClient {
   }
 
   private projectPath(resource: 'skills' | 'sessions' | 'review' | 'findings') {
-    return `/v1/${resource}?${new URLSearchParams({ project: this.#space, limit: '20' })}`
+    return `/v1/${resource}?${new URLSearchParams({ project: this.#project, limit: '20' })}`
   }
 }
 

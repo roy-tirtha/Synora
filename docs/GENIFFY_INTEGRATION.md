@@ -1,48 +1,38 @@
 # Geniffy integration
 
-Phase 02 uses Geniffy REST from the Node backend and explicit Streamable HTTP MCP calls from coding agents. The [public OpenAPI spec](https://api.geniffy.com/v1/openapi.json) returned HTTP 200 (Geniffy API 1.0.0). The backend and OpenCode keys passed live read-only checks against `synora`. Geniffy rejects the dedicated Codex bearer.
+The Node adapter uses Geniffy REST. Codex and OpenCode use native Streamable HTTP MCP. The limited credentials select the Geniffy space `synora`. The case-sensitive project label inside that space is `Synora`. The [public API specification](https://api.geniffy.com/v1/openapi.json) documents the REST surface.
 
-## Credentials and process inheritance
+## Scoped credentials
 
-On 2026-12-19, all three key variables were nonempty and distinct in the command environment, and `GENIFFY_SPACE` matched `synora`. Exact reads from the login Keychain succeeded outside the command sandbox. Each matched its inherited value under account `synora`. The Codex value failed the documented API-key prefix check. This is the same credential the fail-fast launcher exports. The earlier Keychain loading failure is recorded at `40c7fa3`. [Geniffy keys and spaces](https://docs.geniffy.com/keys-and-spaces).
+On 2026-12-19 all three inherited keys were present and distinct. All three passed the named-space data-plane read and received HTTP 403 from the explicit `synora-scope-control` read. The alternate-space request creates no space. The corrected Codex bearer passed using the existing launcher setup.
 
-Run the read-only check from Synora's root with `npm run geniffy:check -- backend`, then `codex` and `opencode` as separate arguments. It requires `GET /v1/me` to report `limited: true`, checks the configured space with a data-plane read, then expects HTTP 403 from a read targeted at an alternate space. That read creates no space.
-
-| Credential | `geniffy:check` | Direct MCP with the same bearer |
+| Credential | `GET /v1/me` confirmed `limited: true` | Alternate-space denial request ID |
 | --- | --- | --- |
-| Backend | Exit 0. Limited, `synora` HTTP 200, alternate space HTTP 403. Briefing, search, list, fetch, skills, sessions, Review and findings passed. | Initialize HTTP 200 with MCP `2025-11-25`, initialized notification HTTP 202, and `tools/list` HTTP 200 with 15 tools. |
-| OpenCode | Exit 0. Same scope and read results under its own key. | Same handshake and 15 tools. A task-cued briefing returned five memories and search succeeded. |
-| Codex | Exit 1, `invalid-input` before transport. A direct `GET /v1/me` returned HTTP 401. | Initialize HTTP 401 with `invalid_token` in the authentication challenge. Discovery requires a successful initialize. |
+| Codex | `460e3ea3-bb72-4a21-a1e8-78a12661ca59` | `6391c7b0-d29e-423a-a628-a36f1eaf1d71` |
+| OpenCode | `f0d54c72-526c-4f30-8bdb-64e6d880b1b4` | `e9035a91-04bd-4558-8bed-2b1698f52e2c` |
+| Backend | `816b9c08-2e69-4b45-90e3-9af554885f4a` | `04a542bb-926e-4ba7-b685-4ca6d38ecd5f` |
 
-Sandboxed commands could not resolve `api.geniffy.com`. The network-enabled checks distinguish that transport error from the live HTTP responses above. Direct MCP used HTTPS and the documented bearer header. Both accepted catalogs omitted a `space` argument, as expected for scoped keys. The Codex failure is token validity before scope evaluation. [Geniffy Streamable HTTP and bearer keys](https://docs.geniffy.com/mcp/other-clients).
+From the existing launcher, run `npm run geniffy:check -- backend` and repeat with `codex` and `opencode`. Each invocation checks briefing, search, list and detail, skills, sessions, Review, and findings. Scoped credentials remain in the launcher environment. [Key and space routing](https://docs.geniffy.com/keys-and-spaces).
 
-## Agent configuration
+## Native coding clients
 
-Use the built-in clients' native MCP transport without enabling automatic transcript capture for this fixture. Space-limited bearer keys route to their own space implicitly. Verify the REST scope of each key before launching its client. Session configuration references the environment variable by name.
-
-**Codex.** The launcher supplies the documented URL and bearer environment reference. Codex CLI 0.179.0 resolved these flags to an enabled Streamable HTTP server using `GENIFFY_CODEX_KEY`, with no overriding Authorization header. Replace only the rejected login Keychain entry `synora-geniffy-codex` under account `synora` with a dedicated key limited to `synora` and start a fresh launcher session. Verify native discovery and a task-cued call in that session. [Geniffy Codex docs](https://docs.geniffy.com/mcp/codex), [Codex config reference](https://learn.chatgpt.com/docs/config-file/config-reference).
-
-```sh
-codex -c 'mcp_servers.synora-geniffy.url="https://api.geniffy.com/mcp"' \
-      -c 'mcp_servers.synora-geniffy.bearer_token_env_var="GENIFFY_CODEX_KEY"'
-```
-
-The dedicated server uses the bearer from the launcher. A space-limited API key selects the memory space. The `project` argument filters records within the selected space. [Geniffy key and space routing](https://docs.geniffy.com/keys-and-spaces), [MCP tools](https://docs.geniffy.com/mcp/tools).
-
-**OpenCode 2.** Use [the memory-on config](../tests/handoff/opencode.memory-on.json) as `opencode.json` in the isolated memory-on fixture directory. The OpenCode key qualified for direct MCP discovery and read-only calls. Native `opencode --standalone mcp list` reported no servers with the fixture config, the isolated global config, and the CLI-generated registration. Verify client config discovery before running the memory-on comparison. Keep the control directory free of the MCP config and give both runs isolated data and state directories. [Geniffy OpenCode docs](https://docs.geniffy.com/mcp/opencode), [OpenCode MCP docs](https://opencode.ai/docs/mcp-servers/).
-
-## Backend adapter and evidence
-
-[GeniffyClient](../apps/api/src/geniffy.ts) binds a verified limited credential and trusted space at construction, validates provider payloads, caps response size, and bounds the whole fetch, including response body reads. The adapter preserves provider IDs, status, request ID, source metadata, reported dates, and quotes without inferring an agent, timestamp, or approval. Read errors surface safe local codes. Timed-out or malformed writes yield an unknown-outcome error. Reconcile those with the provider before resubmitting. Reuse the same external ID for the same note. Accepted notes and correction responses require a follow-up lookup to verify learning.
-
-| Operation | Backend contract | Evidence in this checkpoint |
+| Client | Mode | Observed evidence |
 | --- | --- | --- |
-| Briefing | `POST /v1/briefing` | Backend and OpenCode each returned five memories. |
-| Search, memory list, fetch | `POST /v1/search`, `GET /v1/memories`, `GET /v1/memories/{id}`, `GET /v1/sources/{id}/text` | Live search, list, and memory fetch passed with source metadata. Exact source-page fetch is covered by local transport tests. |
-| Remember | `POST /v1/memories`, source status under `/v1/sources/{id}` | Local transport test covers the request and asynchronous acknowledgement. No new live memory verified. |
-| Learned skills and sessions | `GET /v1/skills`, `GET /v1/sessions` | Both authenticated reads succeeded and returned zero records. |
-| Correct | `PATCH /v1/memories/{id}` | Local transport tests cover request mapping and unknown outcome. Stale-memory retirement and replacement recall pending. |
-| Review and findings | `GET /v1/review`, `GET /v1/findings` | Read-only calls succeeded. Review returned two items, both waiting, with approval-first off. Item type and approval evidence remain pending. |
-| MCP schemas | `tools/list` after MCP initialization | Direct backend and OpenCode bearer probes discovered 15 tools each. Native Codex and OpenCode tool catalogs remain unverified. |
+| Codex 0.179.0 | Native MCP via `synora-geniffy` | The active session exposed 15 dedicated tools. Task-cued briefing returned five project memories. A previous-attempt search preceded capture, and `remember` returned source `3ab43137d5c04e6dbb358916b5d9c98c`. Geniffy subsequently reported it learned. The catalog exposed `correct`, whose invocation required an approval the session did not support. |
+| OpenCode 2.4.2 | Native MCP via `synora-geniffy` | Standalone server logs reported the connection with 15 tools. Fresh runs completed native briefing, search and source fetch before editing the synthetic fixture. The initial run also wrote acknowledgement source `ada015c699b94dc0b4a430ef926c940f`. The fixture-only matched run cited the Codex source and skipped both observed dead ends. |
 
-Read-only Review and human decisions follow the provider's workflow. A human enables **Approve everything first** in the dedicated memory, checks the synthetic learning, and approves in Geniffy. A manual note and a pending learned skill are different records. Correct a separate synthetic memory after recording its original reference, then search for the replacement and verify the original is retired. [REST API](https://docs.geniffy.com/api), [MCP tools](https://docs.geniffy.com/mcp/tools), [Review](https://docs.geniffy.com/recall/review), [Correction](https://docs.geniffy.com/correct-and-forget).
+The Codex launcher points `mcp_servers.synora-geniffy.url` to `https://api.geniffy.com/mcp` and references `GENIFFY_CODEX_KEY` through `bearer_token_env_var`. The dedicated server's scoped bearer selects the space. Use `project: "Synora"` when the tool accepts a project argument. [Codex configuration](https://learn.chatgpt.com/docs/config-file/config-reference), [Geniffy MCP tools](https://docs.geniffy.com/mcp/tools).
+
+For OpenCode, copy [the fixture configuration](../tests/handoff/opencode.memory-on.json) into the isolated fixture as `opencode.jsonc`. It uses a reference to `GENIFFY_OPENCODE_KEY`, direct MCP tools and the legacy handshake that supports the provider's MCP `2025-11-25` revision. A fresh `opencode --standalone mcp list` printed “No MCP servers configured” while the server was still starting. The same process subsequently logged a connected catalog, and fresh `run` sessions called the tools successfully. Agent calls and the catalog log are the verification evidence. [OpenCode MCP configuration](https://opencode.ai/docs/mcp-servers/).
+
+## Backend adapter
+
+[GeniffyClient](../apps/api/src/geniffy.ts) validates the configured space, project label and provider data, bounds request and body reads, and preserves provenance. `GENIFFY_SPACE` sets the space routing header and `GENIFFY_PROJECT` selects the project label for briefing, notes, skills, sessions, Review and findings. The default label for `synora` is `Synora`. With the old lowercase project filter the live skills and Review reads omitted the learned handoff skill `3138`. The corrected label returned it through the backend. Raw search remains within the scoped space.
+
+The backend verified the Codex source status as `learned` and fetched the exact source containing the handoff marker. Source fetch request `142d3427-039b-4943-acc2-6931a925fd74` returned both failed approaches as well as the marker. The adapter exposes manual note capture and correction. Ambiguous write failures require follow-up by source reference or external ID before resubmitting. The live handoff used native MCP for its writes.
+
+## Human Review and correction
+
+The dedicated space reported `review_first: false` in request `584b30b9-6581-4ab6-87b3-16e985951330`. Skill `3138` was already live, with no reviewer timestamp, because it was learned while approval-first was off. To prove gating, enable **Approve everything first** in the Synora space under [Skills → Review](https://geniffy.com/app/skills), save a new independently verified synthetic skill, verify that it is withheld from skill recall, have a human approve it, and verify it appears. The full live human flow is pending. [Geniffy Review](https://docs.geniffy.com/recall/review), [team roles](https://docs.geniffy.com/teams).
+
+The developer authorized the explicit correction of synthetic memory [41895](https://geniffy.com/app/memories?focus=41895). Geniffy had already superseded the old assertion during normal learning. Direct fetch still returned the original quote in history, and the follow-up search returned current learned memory `41941` from OpenCode’s acknowledgement without returning `41895` as an active memory. The dedicated Codex MCP call reported that it required approval and the session's policy could not grant it. Explicit human correction and the corresponding follow-up recall remain open. [Geniffy correction](https://docs.geniffy.com/correct-and-forget).

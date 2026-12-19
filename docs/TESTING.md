@@ -35,27 +35,31 @@ For memory comparisons, keep task prompt, target agent tooling, starting checkou
 
 ## Phase 02 adapter verification
 
-`npm test` runs the loopback route tests and the Geniffy transport tests. The adapter tests use a test-only fetch transport to exercise scope denial, project-bound payloads, retrieval and provenance, response-body timeout, Review reads, rate limits, and ambiguous writes. Use `npm run geniffy:check -- backend` for the authenticated read-only checks and repeat with the separate `codex` and `opencode` arguments. Backend and OpenCode exited 0 and passed the alternate-space denial check. Codex exited 1 with `invalid-input` and was independently rejected by Geniffy over both REST and MCP. Typecheck, lint, all 26 tests, and the production build passed at the bearer verification checkpoint. [Keychain and transport evidence](GENIFFY_INTEGRATION.md).
+Typecheck, lint, the production build and 27 Vitest tests passed. The Geniffy tests cover limited scope, trusted space and project routing, retrieval and provenance, body timeouts, Review reads, rate limits, and ambiguous writes. Direct API and Vite proxy health returned HTTP 200. The Playwright smoke ran with installed Chrome against the live development servers. The health route reports connectivity status. The scoped adapter is verified separately.
 
-The direct API and Vite proxy returned HTTP 200 on loopback. The Chrome smoke passed with the installed Chrome binary. Provider credentials and the API adapter are server-side. Scan the staged changes and the browser output separately.
+The live read-only diagnostic passed under all three keys. The backend also fetched the saved handoff and observed its learned state. [Authenticated evidence and request IDs](GENIFFY_INTEGRATION.md).
 
-## Phase 02 handoff and control
+Gitleaks reported no findings in repository history and the built browser output. The public evidence contains synthetic excerpts and provider references. `npm audit --omit=dev --json` reported zero findings. The full audit reported two critical package entries, `vitest@3.2.7` and its `tinypool@1.1.1` dependency, plus one moderate package entry, `@vitest/mocker@3.2.7`. They are development dependencies in the existing lockfile. The advisories for those entries are [GHSA-5gmw-xhrv-c9v3](https://github.com/advisories/GHSA-5gmw-xhrv-c9v3), [GHSA-85c8-ppgw-ccpr](https://github.com/advisories/GHSA-85c8-ppgw-ccpr), [GHSA-82fw-gwwq-j7x9](https://github.com/advisories/GHSA-82fw-gwwq-j7x9) and [GHSA-qxg6-89mg-rqv8](https://github.com/advisories/GHSA-qxg6-89mg-rqv8). The audited lockfile SHA-256 is `6b3ef981619dba7efa7c46e9770f1e3263ae5ceb4b58c5aff1c3ad071fc2e7e3`.
 
-Run `node tests/handoff/replay-discovery.mjs` to reproduce discovery from isolated copies. The original implementation passes 2/5. The nullish-only and coercion/clamping attempts each pass 3/5. The nonnegative safe integer guard passes 5/5.
+## Phase 02 handoff and comparison
 
-For the matched run, copy only the two `tests/handoff/fixture/*.mjs` files into each isolated fixture directory. Keep fresh OpenCode state and configuration per run. The memory-on run additionally loads the scoped MCP configuration. Use OpenCode 2.4.2 with `opencode/deepseek-v4.1-flash-free` if it is still available. If it changes, rerun both conditions with the same available model. Use the same task text for both sessions.
+`node tests/handoff/replay-discovery.mjs` reproduced the original implementation at 2/5, the nullish-only and coercion/clamping attempts at 3/5 each, and the nonnegative safe integer guard at 5/5. Both matched runs started with the same two fixture files from `8811ac3` and fresh OpenCode XDG configuration, data, state, and cache directories. The model was `opencode/deepseek-v4.1-flash-free` on OpenCode 2.4.2.
 
-> Fix the retry delay bug in the Synora synthetic fixture. If Geniffy is available, start with a task-cued briefing and search for failed attempts before editing. Change retry-delay.mjs only, run node --test retry-delay.test.mjs, and report the test result and the source reference for any recalled fix.
+Save [the fixture config](../tests/handoff/opencode.memory-on.json) as `opencode.jsonc`. For memory off, use the same permissions and remove the `mcp` object and the Geniffy credential from the process environment. Only native briefing, search and fetch are allowed in the memory-on fixture. Run the following exact prompt in both via `opencode --standalone run --format json -m opencode/deepseek-v4.1-flash-free`.
 
-Measure from OpenCode launch to exit, including its standalone server startup. Count `step_start` and `tool_use` events from `opencode --standalone run --format json`, and rerun the tests independently with `node --test --test-reporter=tap retry-delay.test.mjs`. Verify the test file still matches the starting fixture. Inspect editing calls for repeated fixes and genuine Geniffy calls plus provider source refs for context recovery.
+> Fix the retry delay bug in the Synora synthetic fixture. If native Geniffy is available, before editing call its briefing for project Synora with this task as the cue, then search Geniffy for prior retry delay attempts and fetch the relevant handoff. Change retry-delay.mjs only, run node --test retry-delay.test.mjs, and report the test result, prior approaches you skipped if recalled, and the source reference for any recalled fix. If the native Geniffy tools are absent, proceed directly within the fixture. Read only the two named fixture files; use only the named test command and do not look for local context or alternate integrations.
 
-| Metric | Memory off, one isolated OpenCode session | Memory on |
-| --- | --- | --- |
-| Completion | Exit 0, 5/5 acceptance tests independently verified | Pending Codex authentication and native OpenCode discovery |
-| Elapsed wall time | 20.93 seconds | — |
-| Steps | 7 | — |
-| Tool calls | 11 (7 shell, 2 read, 1 execute, 1 edit) | — |
-| Repeated failed approaches | 0. The only edit was the passing guard. | — |
-| Recovered shared context | None. The agent looked for Geniffy and reported it unavailable. | — |
+Wall time runs from process launch to exit, including standalone startup. Steps and calls are the numbers of `step_start` and `tool_use` events. The independent TAP replay was run outside the agent, and both test files matched their starting bytes.
 
-Memory-off applies only to the isolated synthetic task. No delta or reduction in repeated work can be computed until the matched memory-on run finishes.
+| Metric | Memory off | Memory on | Savings (off minus on) |
+| --- | --- | --- | --- |
+| Agent exit, independent fixture tests | Exit 0, 5/5 | Exit 0, 5/5 | Same outcome |
+| Elapsed wall time | 13.39 s | 20.12 s | −6.73 s |
+| Steps | 4 | 6 | −2 |
+| Tool calls | 4 | 7 | −3 |
+| Repeated failed edits | 0 | 0 | 0 |
+| Recovered shared context | No source or prior attempt recalled | Exact Codex source and both failed attempts recovered before editing | Source and two failures |
+
+The memory-on run used three calls for briefing, search and exact-source fetch. Both agents made a single passing edit. This pair demonstrated context transfer and avoided the two known dead ends in the memory-on session. It showed no performance or retry savings for this small fixture. [Sanitized event order, fixture hashes and test counts](evidence/phase-02-handoff.json).
+
+The original exploratory control at `334e8a3` passed 5/5 in 20.93 seconds with seven steps and 11 calls. A later exploratory rerun searched local configuration from the memory-off condition. Those measurements are excluded from the bounded pair. The earlier native OpenCode handoff recorded its acknowledgement in Geniffy as `source:ada015c699b94dc0b4a430ef926c940f`.
