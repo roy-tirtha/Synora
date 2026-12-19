@@ -9,10 +9,10 @@
 
 ## Next
 
-1. A Synora space admin opens [Skills → Review](https://geniffy.com/app/skills) and enables **Approve everything first**. After the setting is verified, save a separate, verified synthetic skill. Capture the pending state and its absence from active recall, then capture the human decision and active skill recall. Record rejection behavior if tested.
+1. Locate `synora` under [Geniffy API → End users](https://docs.geniffy.com/keys-and-spaces). Confirm whether the space’s controls expose **Approve everything first** and verify that the scoped Review read reports `review_first: true`. After the setting is verified, save a separate, verified synthetic skill. Capture the pending state and its absence from active recall, then capture the human decision and active skill recall. Record rejection behavior if tested.
 2. Complete the explicitly authorized correction of synthetic memory [41895](https://geniffy.com/app/memories?focus=41895), then compare active recall and the historical quote. The provider already superseded the assertion during ordinary learning. The dedicated MCP correction call hit the session approval boundary, so the explicit human action remains open.
 3. Record the Review and correction outcomes in the [integration evidence](GENIFFY_INTEGRATION.md), checkpoint and Geniffy status note. Commit the verified follow-up and compare GitHub’s branch SHA with the intended commit.
 
 ## Broken or pending
 
-Human approval-first gating, approval, and explicit correction remain the Phase 02 acceptance blockers. Live skill `3138` is the earlier auto-learned comparison case and has no reviewer timestamp. The full dependency scan flags development tooling. Phase 03 and frontend design require explicit developer approval.
+Human approval-first gating, approval, and explicit correction remain the Phase 02 acceptance blockers. Availability of Review controls inside the API end-user space is pending confirmation. Live skill `3138` is the earlier auto-learned comparison case and has no reviewer timestamp. The full dependency scan flags development tooling. Phase 03 and frontend design require explicit developer approval.
