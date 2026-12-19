@@ -1,18 +1,19 @@
 # Project status
 
-**Phase 02 is partially verified and live acceptance is blocked at credential loading.** The project-scoped Geniffy backend adapter, synthetic bug discovery, and independent OpenCode memory-off control are implemented. The launcher searches the login keychain, while macOS finds all three matching entries in the System keychain. Phase 02 acceptance still requires a live Codex-to-OpenCode handoff and human Review evidence.
+**Phase 02 is partially verified. The dedicated Codex Geniffy bearer is invalid.** The backend and OpenCode keys passed live limited-scope REST checks and direct MCP discovery. Phase 02 acceptance still requires a dedicated Codex connection, a live cross-agent handoff, and human Review evidence.
 
-## Phase 02 credential checkpoint (2026-12-19)
+## Phase 02 bearer verification (2026-12-19)
 
-- The command environment and a child of the launcher both had the expected project space and no usable credential values. All three existing read-only checks exited 1 with `not-configured` before reaching Geniffy.
-- Each exact login-keychain lookup returned exit 44, item not found. Each corresponding System keychain metadata lookup succeeded. macOS returned `errSecAuthFailed` (`-25293`) for each noninteractive System keychain password read. The launcher printed its success message despite the lookup failures.
-- The documented Streamable HTTP initialize request returned HTTP 401 without a bearer. The dedicated `synora-geniffy` registration needs the scoped Codex bearer at startup. The original Geniffy MCP successfully answered read-only calls against its OAuth memory, which is separate from the dedicated API-key space. It returned zero memories for the Synora briefing.
-- Restore access to the existing keys in the login keychain, fail closed on empty or failed launcher reads, and repeat the three diagnostics before attempting live acceptance. See the [credential diagnosis](docs/GENIFFY_INTEGRATION.md#credentials-and-process-inheritance) and [handoff](docs/AGENT_HANDOFF.md).
+- All four variables were present and `GENIFFY_SPACE` selected `synora`. Each inherited credential matched its login Keychain entry. Codex CLI 0.179.0 parsed the launcher's Streamable HTTP configuration with the documented URL and bearer environment reference.
+- `geniffy:check` passed for backend and OpenCode. Each was limited, could read `synora`, and received HTTP 403 for the alternate-space control read. Each briefing returned five memories. The Review read showed two waiting items and `reviewFirst: false`.
+- The Codex check exited 1 with `invalid-input`. Direct requests with the same bearer produced HTTP 401 from `/v1/me` and HTTP 401 with `invalid_token` during MCP initialization. The stored value fails Geniffy's documented key format. This establishes a token validity failure before authorization scope can be assessed.
+- The backend and OpenCode bearers each initialized MCP with HTTP 200, received HTTP 202 for the initialized notification, and discovered 15 tools with HTTP 200. A scoped MCP probe using only the OpenCode key also completed the task-cued briefing and search. Client-side OpenCode discovery is tracked separately.
+- Typecheck, lint, 26 tests, production build, the synthetic discovery replay, and redacted secret scans passed. The live handoff, memory-on comparison, human Review approval, and correction remain pending. Replace the Codex login Keychain entry with a dedicated key limited to `synora`, then start a fresh launcher session. See [integration evidence](docs/GENIFFY_INTEGRATION.md) and the [handoff](docs/AGENT_HANDOFF.md).
 
 ## Earlier Phase 02 implementation checkpoint (2026-12-19)
 
 - The starting tree was clean. Local `HEAD`, `origin/main`, and a direct GitHub ref lookup agreed at `b59f54185cc7612d10769bd967407754a3611f8f`.
-- The developer reported that the existing `synora` space returned five initial memories in an earlier Codex-key REST briefing. The current process independently retrieved Geniffy's public OpenAPI 1.0.0 schema (HTTP 200) and observed HTTP 401 from unauthenticated MCP initialization. The configured-space briefing and reconciliation await credential access.
+- The developer reported that the existing `synora` space returned five initial memories in an earlier Codex-key REST briefing. That earlier process retrieved Geniffy's public OpenAPI 1.0.0 schema (HTTP 200) and observed HTTP 401 from unauthenticated MCP initialization.
 - The adapter handles scope verification, briefing, search, list, memory and source fetch, note capture, source status, correction, skills, sessions, and read-only Review. All three read-only diagnostic invocations stopped at `not-configured`. Capability and credential verification details are in [Geniffy integration](docs/GENIFFY_INTEGRATION.md).
 - Typecheck, lint, 26 Vitest tests, production build, and live direct API, Vite proxy, and Chrome smoke passed. The [synthetic discovery replay](tests/handoff/replay-discovery.mjs) verified two failed fixes and a 5/5 passing fix.
 - The independent OpenCode memory-off run passed 5/5 in 20.93 seconds with 7 steps and 11 tool calls. No shared context was recovered. See [Testing](docs/TESTING.md) for matched conditions, the missing memory-on measurements, and interpretation.
