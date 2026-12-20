@@ -1,5 +1,14 @@
 # Project status
 
+## Phase 04A.2 interactive design checkpoint · 2026-12-20
+
+**Phase 04A / 04A.2 design and context recovery complete. Production code remains untouched at `a90264e` awaiting Phase 04B approval.**
+
+- **Antigravity Geniffy MCP verification**: Configured the local `geniffy-synora` Streamable HTTP plugin outside the repository (`https://api.geniffy.com/mcp`, `synora` space, `Synora` project label), discovered all 15 Geniffy MCP tools, and verified read-only continuity (`briefing`, `search`, `fetch` of `b7dba589b6e243abbd48746dda5ad47a` and `f91d6c863b4947b3a7c31eefd8e14beb`, and `findings` returning `0` open). No credentials were printed, logged, or stored in the repository.
+- **Phase 04A & 04A.2 design artifacts (outside repo)**: Inspected the three developer-approved visual references (`designed-to-scale.vercel.app`, `well-structured-queries.vercel.app/app-db/1`, `byte-sized-algorithms.vercel.app/#/big-o/1`; Protocol Explorer excluded). Built a lightweight 2.5D isometric component system and a self-contained 8-page interactive HTML prototype (`Workspace`, `Memory`, `Agents`, `Tasks`, `Handoffs`, `Review`, `Activity`, `Settings`) with collapsible technical inspectors, 10-step playback, Light/Dark themes, and reduced-motion support.
+- **Prototype browser verification**: Headless Google Chrome + Playwright verified zero console/page errors and zero horizontal overflow across `1440×900`, `1280×800`, and `1024×700`, capturing 8 `1440×900` screenshots and a 111-frame (`1440×900`) MP4 demonstration recording.
+- **Open gates preserved**: Phase 02 Human Review (`review_first: false`, `0` open findings) and Phase 03 live OpenCode acknowledgement (`f91d6c863b4947b3a7c31eefd8e14beb` `pending`) remain unfabricated and open.
+
 ## Phase 03 live acknowledgement resume · 2026-12-20
 
 The clean local and GitHub main refs matched `3dee4dcc74ee139b1d4d1410caa21bdd1fc13a75` before this attempt. The installed OpenCode 2.4.2 listed twelve free model identifiers. An isolated `opencode/flint-40b-free` session returned `provider.no-route` before tool use. One isolated `opencode/big-pickle` session returned HTTP 429 `provider.free-limit` before tool use. Neither fetched the handoff through native Geniffy MCP or created a receipt. The compiled backend reported the same single pending event before and after. No handoff creation request was sent. [Sanitized evidence](docs/evidence/phase-03-open-code-resume.json).

@@ -1,5 +1,13 @@
 # Cross-agent handoff
 
+## Phase 04A.2 design & context recovery · 2026-12-20
+
+**Done.** Antigravity verified the live `geniffy-synora` MCP connection (15 tools) and recovered Synora context (`b7dba589b6e243abbd48746dda5ad47a`, `f91d6c863b4947b3a7c31eefd8e14beb`, `3ab43137d5c04e6dbb358916b5d9c98c`, `ada015c699b94dc0b4a430ef926c940f`, and correction `41895` → `42760`/`42761`). Completed Phase 04A and Phase 04A.2 design deliverables outside the repository: reference analysis of the three approved websites (Protocol Explorer excluded), a 2.5D interactive 8-page HTML prototype verified across `1440×900`, `1280×800`, and `1024×700` (Light/Dark + reduced motion), eight `1440×900` screenshots, a 111-frame MP4 walkthrough, a before/after comparison, and a Phase 04B implementation plan. Application source code (`apps/*`, `packages/*`) was not modified.
+
+**Next.** Obtain explicit developer approval of the Phase 04A.2 visual design and Phase 04B plan (including whether human-confirmed manual note capture/correction should be exposed via `/api/ui/*`), then implement `/api/ui/*` and the production React + TypeScript frontend without disturbing `/api/health`, `/api/handoffs/*`, `/api/activity`, or the 43 existing tests.
+
+**Pending.** Phase 04B implementation awaits explicit design approval. Phase 03 live OpenCode acknowledgement (`f91d6c863b4947b3a7c31eefd8e14beb`) remains `pending` awaiting an accessible OpenCode model, and Phase 02 Human Review remains open (`review_first: false`, `0` open findings).
+
 ## Phase 03 live resume
 
 The existing handoff `f91d6c863b4947b3a7c31eefd8e14beb` remains pending in the compiled backend. OpenCode 2.4.2 listed free models, but `flint-40b-free` returned no route and `big-pickle` returned a free tier HTTP 429 before either could call native Geniffy. No new handoff or acknowledgement source was made. When accessible model service is available, use a fresh OpenCode session to fetch this source through native MCP, register retrieval and save exactly one receipt via the Phase 03 API. Then verify the event, an exact retry and a conflicting receipt response. [Observed attempts](evidence/phase-03-open-code-resume.json).
