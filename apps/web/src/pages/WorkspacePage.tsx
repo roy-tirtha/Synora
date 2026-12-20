@@ -126,7 +126,7 @@ export function WorkspacePage({ store }: { store: SynoraStore }): JSX.Element {
 
     const spaceName = status?.provider.space ?? demoData.workspace.space
     const projectName = status?.provider.project ?? demoData.workspace.project
-    const providerState = status?.provider.state ?? 'ready'
+    const providerState = status?.provider.state ?? 'unavailable'
     const repoLabel = status?.repo
       ? `${status.repo.owner}/${status.repo.name}`
       : demoData.workspace.repo
@@ -153,7 +153,7 @@ export function WorkspacePage({ store }: { store: SynoraStore }): JSX.Element {
         badge: codexLive ? agentBadge(codexLive.status) : 'Sender',
         icon: 'codex',
         tone: codexLive ? agentTone(codexLive.status) : 'teal',
-        provenance: 'liveVerified',
+        provenance: 'recordedGenuine',
         humanTitle: 'Codex Coding Agent',
         explanation: codexLive?.note ?? 'Captures verified solutions and failed approaches directly through shared memory tools, then hands off unfinished tasks cleanly.',
         changes: [
@@ -175,7 +175,7 @@ export function WorkspacePage({ store }: { store: SynoraStore }): JSX.Element {
         badge: opencodeLive ? agentBadge(opencodeLive.status) : 'Quota Blocked',
         icon: 'opencode',
         tone: opencodeLive ? agentTone(opencodeLive.status) : 'amber',
-        provenance: 'liveVerified',
+        provenance: 'recordedGenuine',
         humanTitle: 'OpenCode Coding Agent',
         explanation: opencodeLive?.note ?? 'Connected to all 15 shared memory tools, but free-tier model routing hit provider rate limits before executing tools.',
         changes: [
@@ -197,7 +197,7 @@ export function WorkspacePage({ store }: { store: SynoraStore }): JSX.Element {
         badge: agLive ? agentBadge(agLive.status) : 'Active',
         icon: 'antigravity',
         tone: agLive ? agentTone(agLive.status) : 'teal',
-        provenance: 'liveVerified',
+        provenance: 'recordedGenuine',
         humanTitle: 'Antigravity Workspace Agent',
         explanation: agLive?.note ?? 'IDE agent connected to the shared project space. Recovers prior context and acts as an available continuation target in simulation.',
         changes: [
@@ -241,7 +241,7 @@ export function WorkspacePage({ store }: { store: SynoraStore }): JSX.Element {
         tone: providerState === 'ready' ? 'teal' : 'amber',
         provenance: 'liveVerified',
         humanTitle: 'Synora Main Brain',
-        explanation: 'Coordinates task cues, checks project space boundaries, queries Geniffy Vault before edits, and routes context packages across agents.',
+        explanation: 'Assembles task-cued Geniffy context and shows the stored handoff. The execution graph is a demonstration.',
         changes: [
           `Project scope locked to ${spaceName} / ${projectName} (alt-space 403)`,
           `Provider state: ${providerState}${status?.provider.requestId ? ` (${status.provider.requestId.slice(0, 8)}…)` : ''}`,
@@ -257,11 +257,11 @@ export function WorkspacePage({ store }: { store: SynoraStore }): JSX.Element {
         w: 176,
         h: 102,
         title: 'Geniffy Vault',
-        count: `${demoData.memoryStats.total} MEM`,
+        count: 'LIVE',
         status: spaceName,
-        badge: `${demoData.memoryStats.total} MEM`,
+        badge: 'Vault',
         tone: providerState === 'ready' ? 'teal' : 'amber',
-        provenance: 'liveVerified',
+        provenance: 'recordedGenuine',
         humanTitle: 'Geniffy Shared Memory Vault',
         explanation: 'Authoritative shared memory store holding project memories, learned sources, Skill #3138, and traceable correction history.',
         changes: [
@@ -269,7 +269,7 @@ export function WorkspacePage({ store }: { store: SynoraStore }): JSX.Element {
           'Briefing & search recall verified across clients',
           '3 distinct scoped keys with 0 browser exposure',
         ],
-        raw: { stats: demoData.memoryStats, review: demoData.review, correction: demoData.correction },
+        raw: { recordedStats: demoData.memoryStats, review: demoData.review, correction: demoData.correction },
       },
       pkg: {
         id: 'pkg',
@@ -282,7 +282,7 @@ export function WorkspacePage({ store }: { store: SynoraStore }): JSX.Element {
         subtitle: `${activeHandoffShort} · 5/5 Guard`,
         badge: activeHandoffState,
         tone: activeHandoffState === 'completed' ? 'teal' : activeHandoffState === 'failed' ? 'amber' : 'coral',
-        provenance: 'liveVerified',
+        provenance: latestActivity ? 'liveVerified' : 'recordedGenuine',
         humanTitle: 'Portable Handoff Context Package',
         explanation: 'Self-contained transfer bundle carrying the verified safe-int solution, two flagged dead ends to avoid, and next continuation steps.',
         changes: [
@@ -304,7 +304,7 @@ export function WorkspacePage({ store }: { store: SynoraStore }): JSX.Element {
         badge: 'Streamable',
         icon: 'mcp',
         tone: 'teal',
-        provenance: 'liveVerified',
+        provenance: 'recordedGenuine',
         humanTitle: 'Geniffy MCP Tool Surface',
         explanation: 'Provides briefing, semantic search, memory fetch, capture, and correction tools uniformly to authorized coding agents.',
         changes: [
@@ -322,14 +322,14 @@ export function WorkspacePage({ store }: { store: SynoraStore }): JSX.Element {
         h: 74,
         title: 'GitHub Repo',
         subtitle: repoLabel,
-        badge: `${demoData.workspace.unitTestsPassing}/43 Pass`,
+        badge: 'Local repo',
         icon: 'github',
         tone: 'teal',
         provenance: 'liveVerified',
         humanTitle: 'Verified GitHub Codebase',
-        explanation: 'Source repository holding API, SQLite handoff store, contracts, and automated tests with zero secret scan findings.',
+        explanation: 'Local Git metadata for the Synora source repository. Test and secret scan results are recorded evidence.',
         changes: [
-          `${demoData.workspace.unitTestsPassing} automated tests passing`,
+          'Verification results are recorded in docs/TESTING.md',
           `Branch ${branchSha}`,
           `Gitleaks (${demoData.workspace.gitleaksFindings}) & npm audit (${demoData.workspace.npmAuditVulns}) clean`,
         ],
@@ -365,9 +365,9 @@ export function WorkspacePage({ store }: { store: SynoraStore }): JSX.Element {
         w: 188,
         h: 86,
         title: 'Human Gate',
-        badge: `${demoData.review.openFindingsCount} Open`,
+        badge: 'Review',
         tone: 'amber',
-        provenance: 'liveVerified',
+        provenance: 'recordedGenuine',
         humanTitle: 'Human Review & Correction Gate',
         explanation: 'Enforces human oversight on memory corrections and approval workflows without ever fabricating approvals in the UI.',
         changes: [

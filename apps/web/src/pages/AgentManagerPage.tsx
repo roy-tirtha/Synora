@@ -90,7 +90,7 @@ function mapLiveAgent(ag: UiAgentSummary): AgentDisplay {
     defaultModel: models[0] ?? 'Not configured',
     accounts,
     note: ag.note,
-    provenance: isVerified ? 'liveVerified' : 'unavailablePlanned',
+    provenance: isVerified ? 'liveVerified' : ag.status === 'planned' ? 'unavailablePlanned' : 'recordedGenuine',
   }
 }
 

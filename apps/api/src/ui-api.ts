@@ -153,7 +153,7 @@ function defaultEvidenceSummary(): UiEvidenceSummary {
   }
 }
 
-function buildAgents(env: NodeJS.ProcessEnv, providerReady: boolean): UiAgentSummary[] {
+function buildAgents(env: NodeJS.ProcessEnv): UiAgentSummary[] {
   const codexConfigured = Boolean(env.GENIFFY_CODEX_KEY && /^gnf_live_[A-Za-z0-9_-]+$/.test(env.GENIFFY_CODEX_KEY))
   const opencodeConfigured = Boolean(env.GENIFFY_OPENCODE_KEY && /^gnf_live_[A-Za-z0-9_-]+$/.test(env.GENIFFY_OPENCODE_KEY))
   return [
@@ -162,7 +162,7 @@ function buildAgents(env: NodeJS.ProcessEnv, providerReady: boolean): UiAgentSum
       name: 'Codex',
       kind: 'codex',
       version: '0.179.0',
-      status: codexConfigured ? 'connected' : 'unverified',
+      status: 'unverified',
       keyConfigured: codexConfigured,
       receiveMode: 'native',
       collectMode: 'native',
@@ -170,14 +170,14 @@ function buildAgents(env: NodeJS.ProcessEnv, providerReady: boolean): UiAgentSum
       mcpMode: 'native',
       mcpToolsCount: 15,
       models: ['GPT-6'],
-      note: 'Native Streamable HTTP MCP via synora-geniffy; authored Phase 02 & Phase 03 handoffs.',
+      note: 'Native MCP was verified in earlier sessions. This API checks key presence, not the current Codex process connection.',
     },
     {
       id: 'opencode',
       name: 'OpenCode',
       kind: 'opencode',
       version: '2.4.2',
-      status: opencodeConfigured ? 'quota-blocked' : 'unverified',
+      status: 'unverified',
       keyConfigured: opencodeConfigured,
       receiveMode: 'native',
       collectMode: 'native',
@@ -185,22 +185,22 @@ function buildAgents(env: NodeJS.ProcessEnv, providerReady: boolean): UiAgentSum
       mcpMode: 'native',
       mcpToolsCount: 15,
       models: ['opencode/deepseek-v4.1-flash-free', 'opencode/big-pickle', 'opencode/flint-40b-free'],
-      note: '15 MCP tools verified; Phase 03 resume blocked by free-tier 429 / no-route before tool use.',
+      note: 'Native MCP was verified earlier. Phase 03 model attempts returned 429 / no-route before tool use; current model access is unverified.',
     },
     {
       id: 'antigravity',
       name: 'Antigravity',
       kind: 'antigravity',
       version: '2.41.1',
-      status: providerReady ? 'active' : 'connected',
-      keyConfigured: providerReady,
+      status: 'unverified',
+      keyConfigured: false,
       receiveMode: 'native',
       collectMode: 'manual',
       inspectMode: 'native',
       mcpMode: 'native',
       mcpToolsCount: 15,
       models: ['Gemini 4 Hydrogen', 'Gemini 4 Neon'],
-      note: 'Local geniffy-synora MCP plugin active; recovered live Synora context.',
+      note: 'The local geniffy-synora MCP plugin recovered context in Phase 04A. This backend cannot inspect its current connection.',
     },
     {
       id: 'grok-build',
@@ -361,7 +361,7 @@ export async function uiRoute(
       const payload: UiStatusResponse = {
         provider,
         repo: readRepo(),
-        agents: buildAgents(env, provider.state === 'ready'),
+        agents: buildAgents(env),
         credentials: {
           backendConfigured: Boolean(env.GENIFFY_BACKEND_KEY),
           codexConfigured: Boolean(env.GENIFFY_CODEX_KEY),

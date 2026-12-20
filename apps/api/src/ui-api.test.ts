@@ -173,6 +173,10 @@ describe('/api/ui/* boundaries and endpoints', () => {
     expect(serialized).not.toContain('TEST_BACKEND_SECRET')
     expect(serialized).not.toContain('TEST_CODEX_SECRET')
     expect((ready.json?.provider as Record<string, unknown> | undefined)?.state).toBe('ready')
+    const agents = ready.json?.agents as Array<Record<string, unknown>>
+    expect(agents.find((agent) => agent.id === 'codex')?.status).toBe('unverified')
+    expect(agents.find((agent) => agent.id === 'opencode')?.status).toBe('unverified')
+    expect(agents.find((agent) => agent.id === 'antigravity')?.status).toBe('unverified')
   })
 
   test('memories, briefing, review, source parsing, and evidence routes work', async () => {
@@ -240,6 +244,25 @@ describe('/api/ui/* boundaries and endpoints', () => {
     })
     expect(confirmedCorrect.status).toBe(200)
     expect(client.correct).toHaveBeenCalledWith(41895, 'Updated rule')
+  })
+
+  test('rejects malformed fixture capture and correction before provider writes', async () => {
+    const client = fakeGeniffyClient()
+    const deps = { connectClient: async () => client as never }
+    const requests = [
+      ['POST', '/api/ui/memories', { title: '', text: 'Fixture', confirmed: true }],
+      ['POST', '/api/ui/memories', { title: 'Fixture', text: '', confirmed: true }],
+      ['POST', '/api/ui/memories', { title: 'Fixture', text: 'Fixture', confirmed: true, extra: 'unexpected' }],
+      ['POST', '/api/ui/memories/0/correct', { text: 'Fixture', confirmed: true }],
+      ['POST', '/api/ui/memories/41895/correct', { text: '', confirmed: true }],
+      ['POST', '/api/ui/memories/41895/correct', { text: 'Fixture', confirmed: 'yes' }],
+    ] as const
+    for (const [method, path, body] of requests) {
+      const result = await invokeUi(method, path, { body, deps })
+      expect(result.status).toBeGreaterThanOrEqual(400)
+    }
+    expect(client.remember).not.toHaveBeenCalled()
+    expect(client.correct).not.toHaveBeenCalled()
   })
 
   test('maps upstream GeniffyError to sanitized 503 response', async () => {
