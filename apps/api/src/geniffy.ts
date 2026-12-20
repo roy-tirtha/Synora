@@ -162,6 +162,10 @@ function responseError(status: number, write: boolean, requestId?: string) {
   return new GeniffyError('unavailable', 'Geniffy did not return the requested resource.', false, requestId, status)
 }
 
+export function configuredProject(env: NodeJS.ProcessEnv) {
+  return env.GENIFFY_PROJECT ?? (env.GENIFFY_SPACE === 'synora' ? 'Synora' : env.GENIFFY_SPACE)
+}
+
 export class GeniffyClient {
   readonly connection: GeniffyResult<{ limited: true }>
   readonly #space: string
@@ -188,11 +192,11 @@ export class GeniffyClient {
     const key = env[keyName]
     const space = env.GENIFFY_SPACE
     if (!key || !space) throw new GeniffyError('not-configured', `Set ${keyName} and GENIFFY_SPACE.`)
-    const project = env.GENIFFY_PROJECT ?? (space === 'synora' ? 'Synora' : space)
+    const project = configuredProject(env)
     if (!/^gnf_live_[A-Za-z0-9_-]+$/.test(key) || !SPACE_NAME.test(space)) {
       throw new GeniffyError('invalid-input', 'Invalid Geniffy credential or space format.')
     }
-    if (!project.trim() || project.length > 128 || /\p{Cc}/u.test(project)) {
+    if (!project?.trim() || project.length > 128 || /\p{Cc}/u.test(project)) {
       throw new GeniffyError('invalid-input', 'Invalid Geniffy project label.')
     }
     const send = createTransport(fetcher, key, space, inputInteger(timeoutMs, 1, 60_000))

@@ -1,5 +1,13 @@
 # Project status
 
+## Phase 03 · 2026-12-20
+
+**Backend implemented and tested. Live OpenCode acknowledgement pending.** Clean local main and GitHub main matched `79c8c87c4db2dff24fc5df859ad723430489d43e` at the start. Phase 03 was authorized independently of the open Phase 02 Human Review gate.
+
+Codex registered a new consented handoff from Geniffy. The compiled API returned the same pending event on replay, and activity history contained one row. OpenCode's model quota stopped execution before retrieval. The developer chose to leave the acknowledgement pending. The single scoped read for open findings returned zero. [Phase 03 API and storage](docs/ARCHITECTURE.md#phase-03-handoff-api).
+
+## Phase 02 checkpoint
+
 **Phase 02 remains partially verified. The synthetic correction passed. Human Review remains open.**
 
 Resumed from `14e91b8`. Geniffy marked memory `41895` struck after the developer-authorized scoped correction. REST and native MCP recall returned current replacement facts `42760` and `42761`. The developer found no scoped Review UI, and the public API exposes no documented setter for approval-first in the existing end-user space. The approved per-finding alternative awaits a genuine pending synthetic proposal and a subsequent item-specific human decision. [Review evidence and correction trail](docs/GENIFFY_INTEGRATION.md#human-review-and-correction).
@@ -67,6 +75,6 @@ The earlier Phase 01 session results below describe the restricted environment b
 
 The CLI `git push -u origin main` exited 128 with `Could not resolve host: github.com`. GitHub's connector initialized `main` with the [compliance milestone](https://github.com/roy-tirtha/Synora/commit/1011304532bcab3314933a4069ae403c46aa2056) and fast-forwarded to the [foundation milestone](https://github.com/roy-tirtha/Synora/commit/cbd6b70f589ac052f24beaae7a2253fba2b483a1). An independent compare confirmed that `main` matched the foundation commit before this status update. The foundation tree `6904842d6421612c6c0993ca6c671407c4c66522` matched the isolated local commit `b55cf2e853ebf9312bbc16a40cc97398a0e62fee`. The project directory has no local Git metadata. Start continued work from a checkout of [GitHub main](https://github.com/roy-tirtha/Synora/tree/main) when Git access is available.
 
-## Next authorized checkpoint
+## Historical Phase 02 next checkpoint
 
 Finish the human Review evidence in [the handoff](docs/AGENT_HANDOFF.md). Record the exact provider outcomes before accepting Phase 02.

@@ -1,5 +1,15 @@
 # Cross-agent handoff
 
+## Phase 03 checkpoint
+
+**Done.** The backend registers typed Geniffy handoff and receipt sources, enforces recipient transitions and serves durable, ordered activity. The scoped Codex source `f91d6c863b4947b3a7c31eefd8e14beb` is pending for OpenCode. The original local timestamp is `2026-12-20T08:04:11.158Z`. Its live index is in the ignored project-local `.synora/` directory on the verification machine. [Route and payload contracts](ARCHITECTURE.md#phase-03-handoff-api).
+
+**Next.** When the developer resumes live acceptance with an available OpenCode model, have OpenCode retrieve this handoff through the API, save its own receipt in Geniffy, acknowledge it and verify the event and source independently. On a fresh checkout, Codex can register the existing source ID before OpenCode retrieves it. Preserve the older Phase 02 fixture as separate evidence.
+
+**Pending.** OpenCode exited on its provider's free usage limit before any tool call. Phase 02 Human Review still awaits a genuine candidate and an item-specific decision. The Phase 03 read-only check found zero open findings. Phase 04 and frontend design await separate authorization.
+
+## Phase 02 handoff
+
 ## Done
 
 - Resumed from `8811ac3`. All three existing limited keys now authenticate, read `synora`, and receive HTTP 403 for the alternate-space control. The native Codex and OpenCode clients both used the dedicated provider. Backend project filtering now uses the case-sensitive `Synora` label.

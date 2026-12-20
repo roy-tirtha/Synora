@@ -54,3 +54,22 @@ Potential future routes include project-scoped briefing, memory list/search, cor
 ## Phase 02 backend boundary
 
 The [Geniffy client](../apps/api/src/geniffy.ts) runs on Node and binds each instance to the server-configured space and case-sensitive project label. The [read-only diagnostic](../apps/api/src/geniffy-check.ts) verifies identity, scope and operation availability outside the browser. Review decisions stay with the human reviewer in the provider UI. The health route continues to report browser-to-Synora liveness. Provider readiness is checked by the diagnostic.
+
+## Phase 03 handoff API
+
+Synora registers an agent-authored Geniffy source as a handoff. The sender first saves the exact JSON text of a `HandoffNote` in the configured space. The note contains task context, verified solutions, failed attempts and continuation instructions. The Geniffy source ID without the MCP `source:` prefix becomes the handoff ID. A recipient saves a separate `HandoffReceipt` source for each acknowledgement or outcome, including its model and a short account of what happened. The backend fetches each source through the existing limited backend adapter. This sequence lets the agent retry registration with the same reference if a local request fails after capture. [Typed payloads and responses](../packages/contracts/src/index.ts).
+
+| Method and route | Input | Result |
+| --- | --- | --- |
+| POST /api/handoffs | JSON `{"sourceId":"…"}` from the sender | Validates the exact note and records pending. |
+| POST /api/handoffs/{id}/retrieve | JSON `{"model":"…"}` from the recipient | Fetches the original context, verifies its digest and records retrieved. Returns context and event. |
+| POST /api/handoffs/{id}/acknowledge | JSON `{"sourceId":"…"}` for an acknowledged receipt | Requires retrieval. |
+| POST /api/handoffs/{id}/complete | Same shape for a completed receipt | Requires acknowledgement. |
+| POST /api/handoffs/{id}/fail | Same shape for a failed receipt | Records an agent-reported failure from any nonterminal state. |
+| GET /api/activity | Optional `handoffId` and numeric `after` query parameters | Returns up to 100 events in sequence order. Pass a non-null `nextAfter` as the next cursor. |
+
+All mutations return HTTP 200 with the accepted event. An exact replay returns the original event and timestamp, including after restart. A competing receipt or incompatible transition returns 409. The last event for a handoff gives its current state. Both agents can read project activity. API failures return JSON with an `error` code. Invalid input, authentication, role, missing local handoff, wrong method, oversized body, media type and unusable source have distinct HTTP responses. Upstream integration failures return 503 with the adapter code. They leave lifecycle state untouched.
+
+The API binds to loopback. An agent CLI supplies its existing scoped key in an Authorization bearer header to the local process. The backend matches it to the configured Codex or OpenCode credential and uses its separate backend key for provider reads. Keep all three in the trusted local launcher. Browser-origin requests are rejected. The model field is agent-reported. A retrieved event means the API fetched and prepared the context for delivery. The separate acknowledgement records the recipient's explicit confirmation.
+
+Geniffy owns the note and receipt text. A private SQLite directory at the repository root (`.synora/`, overridable with `SYNORA_ACTIVITY_DIR`) holds the local activity index. The database name derives from the configured space and effective project label. Each event records its actor, recipient, model, task, UTC time, state, source ID and content digest. A SQLite write transaction checks the current state and inserts a unique handoff/state pair. Back up the local index to preserve observation timestamps. Registering a source on another machine starts a new local timeline.

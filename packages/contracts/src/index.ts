@@ -225,3 +225,46 @@ export function parseApiPort(value: string | undefined): number {
   }
   return port
 }
+
+/** Explicit agent-authored Geniffy sources used by the Phase 03 local API. */
+export type HandoffAgent = 'codex' | 'opencode'
+export type HandoffState = 'pending' | 'retrieved' | 'acknowledged' | 'completed' | 'failed'
+
+export interface HandoffNote {
+  schema: 'synora.handoff.v1'
+  from: HandoffAgent
+  to: HandoffAgent
+  model: string
+  task: string
+  context: string
+  verifiedSolutions: string[]
+  failedAttempts: string[]
+  continuation: string[]
+}
+
+export interface HandoffReceipt {
+  schema: 'synora.receipt.v1'
+  handoffId: string
+  state: 'acknowledged' | 'completed' | 'failed'
+  agent: HandoffAgent
+  model: string
+  detail: string
+}
+
+export interface SourceRequest { sourceId: string }
+export interface RetrieveRequest { model: string }
+export interface HandoffActivity {
+  sequence: number
+  recipient: HandoffAgent
+  handoffId: string
+  sourceId: string
+  task: string
+  agent: HandoffAgent
+  model: string
+  state: HandoffState
+  occurredAt: Timestamp
+}
+export interface HandoffResponse { event: HandoffActivity }
+export interface RetrievedHandoff extends HandoffResponse { context: HandoffNote }
+export interface HandoffHistory { events: HandoffActivity[]; nextAfter: number | null }
+export interface HandoffApiError { error: string }
