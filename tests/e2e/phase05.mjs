@@ -32,6 +32,15 @@ try {
   assert.equal(status.provider.state, 'ready')
   assert.equal(status.provider.space, 'synora')
   assert.equal(status.repo.branch, 'main')
+  for (const id of ['codex', 'opencode', 'antigravity']) {
+    assert.equal(status.agents.find((agent) => agent.id === id)?.status, 'unverified')
+  }
+  await page.getByRole('button', { name: 'Live Snapshot' }).click()
+  assert.match(await page.locator('main').innerText(), /Live Snapshot \(ready\)/)
+  await page.locator('nav[aria-label="Primary"] button[data-page="agents"]').click()
+  assert.match(await page.locator('main').innerText(), /7 Unverified \/ Planned/)
+  await page.locator('nav[aria-label="Primary"] button[data-page="settings"]').click()
+  assert.match(await page.locator('main').innerText(), /Connections & Credential Hygiene/)
 
   for (const size of sizes) {
     await page.setViewportSize(size)

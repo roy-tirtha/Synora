@@ -8,6 +8,8 @@
 
 **Final QA:** Typecheck, lint, 49/49 isolated tests, production build, Chrome health smoke, both npm audits (zero vulnerabilities), and production-bundle Gitleaks (zero findings) passed. Staged changes receive a separate Gitleaks scan before the documentation milestone. The API remains bound to loopback.
 
+**Shared checkpoint:** The sanitized done/next/broken note was saved to Geniffy source `e7696d76cb0548158ab24bb1582856af`, then verified `learned` with 26 extracted facts. The live space count increased from the earlier 113 snapshot to 139 after that learning completed.
+
 **Pending:** A fresh OpenCode `opencode/mimo-v2.6-flash-free` canary returned `READY`, but the handoff attempt returned HTTP 429 `provider.free-limit` before any MCP tool call. No recipient receipt exists; the same single pending event remained. Live acknowledgement replay and conflict checks await an authentic receipt; isolated tests cover both. Geniffy Human Review has no suitable genuine open finding, and approval-first remains off. The official Buildathon deadline was extended to **20 December 2026, 11:59 PM IST**. The developer still needs to confirm two-person registration, record/upload the three-minute video, complete feedback, and submit the form. See [submission checklist](docs/SUBMISSION_CHECKLIST.md) and [demo script](docs/DEMO_SCRIPT.md).
 
 ## Phase 04B production frontend & `/api/ui/*` integration · 2026-12-20

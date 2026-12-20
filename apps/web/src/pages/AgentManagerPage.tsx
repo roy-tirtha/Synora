@@ -26,8 +26,6 @@ interface AgentDisplay {
 }
 
 const ACCOUNTS_BY_AGENT: Record<string, string[]> = {
-  codex: ['GENIFFY_CODEX_KEY (set · hidden)'],
-  opencode: ['GENIFFY_OPENCODE_KEY (set · hidden)', 'OpenCode Free Tier (429 observed)'],
   antigravity: ['geniffy-synora MCP plugin (local)', 'Workspace Authorized Profile'],
   'grok-build': ['Not configured (P1 adapter pending)'],
   'claude-code': ['Adapter unconfigured (P1 planned)'],
@@ -70,9 +68,11 @@ function labelForStatus(status: string): string {
 function mapLiveAgent(ag: UiAgentSummary): AgentDisplay {
   const isVerified = ag.status === 'connected' || ag.status === 'active' || ag.status === 'quota-blocked'
   const models = ag.models.length > 0 ? ag.models : ['Not configured']
-  const accounts = ACCOUNTS_BY_AGENT[ag.id] ?? [
-    ag.keyConfigured ? 'Scoped environment key (set · hidden)' : 'Not configured',
-  ]
+  const accounts = ag.id === 'codex' || ag.id === 'opencode'
+    ? [`${ag.id === 'codex' ? 'GENIFFY_CODEX_KEY' : 'GENIFFY_OPENCODE_KEY'} (${ag.keyConfigured ? 'set · hidden' : 'not configured'})`]
+    : ACCOUNTS_BY_AGENT[ag.id] ?? [
+      ag.keyConfigured ? 'Scoped environment key (set · hidden)' : 'Not configured',
+    ]
   return {
     id: ag.id,
     name: ag.name,
@@ -153,6 +153,7 @@ export function AgentManagerPage({ store }: { store: SynoraStore }): JSX.Element
   }, [evidence, demoData.opencodeModels])
 
   const sim = fallbackMode === 'simulate'
+  const unverifiedOrPlanned = agents.filter((agent) => agent.rawStatus === 'unverified' || agent.rawStatus === 'planned').length
   const anim = !reducedMotion
   const curAccount = selected ? (accountChoice[selected.id] ?? selected.accounts[0] ?? 'Not configured') : ''
   const curModel = selected ? (modelChoice[selected.id] ?? selected.defaultModel) : ''
@@ -173,7 +174,7 @@ export function AgentManagerPage({ store }: { store: SynoraStore }): JSX.Element
     <section className="page p-agents active" aria-label="Agent & Adapter Manager">
       <div className="chip-strip" style={{ gridTemplateColumns: 'repeat(4, minmax(0, 1fr))' }}>
         <div className="metric-chip">
-          <span className="chip-label"><span>NATIVE MCP</span><span>VERIFIED</span></span>
+          <span className="chip-label"><span>NATIVE MCP</span><span>RECORDED</span></span>
           <span className="chip-value">Codex · OpenCode · Antigravity</span>
         </div>
         <div className="metric-chip">
@@ -186,7 +187,7 @@ export function AgentManagerPage({ store }: { store: SynoraStore }): JSX.Element
         </div>
         <div className="metric-chip">
           <span className="chip-label"><span>ADAPTER REGISTRY</span><span>{usingLive ? 'LIVE API' : 'FALLBACK'}</span></span>
-          <span className="chip-value">4 Unverified / Planned</span>
+          <span className="chip-value">{unverifiedOrPlanned} Unverified / Planned</span>
         </div>
       </div>
 
@@ -195,7 +196,7 @@ export function AgentManagerPage({ store }: { store: SynoraStore }): JSX.Element
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
             <div>
               <span className="eyebrow">Provider Adapters</span>
-              <h2 className="h2">Connected &amp; Extensible Coding Agents</h2>
+              <h2 className="h2">Agent Capabilities &amp; Connections</h2>
             </div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
               <span className={`tag ${usingLive ? 'tag-teal' : 'tag-amber'}`}>

@@ -8,6 +8,8 @@
 
 **Broken or pending:** The new OpenCode task returned HTTP 429 `provider.free-limit` before any tool call after a small canary had succeeded. The API still has one `pending` event and no recipient receipt. Geniffy reports `review_first: false` and zero open findings. Public backend deployment remains out of scope until authentication, authorization, origin/CSRF, and durable storage are designed. The developer has not supplied video, feedback, registration or portal receipts.
 
+The sanitized final checkpoint is Geniffy source `e7696d76cb0548158ab24bb1582856af`; a fresh source fetch reported `learned` (26 facts). It contains no credentials.
+
 ## Phase 04B production frontend & live UI integration · 2026-12-20
 
 **Done.** Implemented `@synora/contracts` UI DTOs, loopback/same-origin guarded `/api/ui/*` endpoints (`apps/api/src/ui-api.ts`), 5 new API integration tests (`apps/api/src/ui-api.test.ts`), and the full 8-page 2.5D React + Vite frontend (`apps/web/src/App.tsx`, `api/client.ts`, `state/useSynoraStore.ts`, `components/*`, `pages/*`). Verified `typecheck`, `oxlint` (0 warnings/errors), 48/48 Vitest tests, production build, `tests/e2e/health.mjs`, multi-viewport Chrome QA (`1440×900`, `1280×800`, `1024×700`, Light/Dark, Reduced Motion, 0 console/page errors), `npm audit`, and Gitleaks.

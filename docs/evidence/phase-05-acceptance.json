@@ -42,6 +42,13 @@
     "liveRetryAndConflict": "blocked until an authentic receipt exists; isolated API tests verify idempotent replay and HTTP 409 conflict"
   },
   "fixtureValidation": "49 Vitest tests include isolated capture and correction confirmation, invalid input, replay and conflict checks; no genuine memories were changed by automated tests",
+  "finalCheckpoint": {
+    "sourceId": "e7696d76cb0548158ab24bb1582856af",
+    "providerStatus": "learned",
+    "factsLearned": 26,
+    "liveMemoryTotalAfterCheckpoint": 139,
+    "observedAtUtc": "2026-12-20T13:55:18Z"
+  },
   "submissionDeadline": "2026-12-20 23:59 IST (official extension)",
   "portalSubmitted": false
 }
