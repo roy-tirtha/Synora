@@ -1,5 +1,9 @@
 # Cross-agent handoff
 
+## Phase 03 live resume
+
+The existing handoff `f91d6c863b4947b3a7c31eefd8e14beb` remains pending in the compiled backend. OpenCode 2.4.2 listed free models, but `flint-40b-free` returned no route and `big-pickle` returned a free tier HTTP 429 before either could call native Geniffy. No new handoff or acknowledgement source was made. When accessible model service is available, use a fresh OpenCode session to fetch this source through native MCP, register retrieval and save exactly one receipt via the Phase 03 API. Then verify the event, an exact retry and a conflicting receipt response. [Observed attempts](evidence/phase-03-open-code-resume.json).
+
 ## Phase 03 checkpoint
 
 **Done.** The backend registers typed Geniffy handoff and receipt sources, enforces recipient transitions and serves durable, ordered activity. The scoped Codex source `f91d6c863b4947b3a7c31eefd8e14beb` is pending for OpenCode. The original local timestamp is `2026-12-20T08:04:11.158Z`. Its live index is in the ignored project-local `.synora/` directory on the verification machine. [Route and payload contracts](ARCHITECTURE.md#phase-03-handoff-api).

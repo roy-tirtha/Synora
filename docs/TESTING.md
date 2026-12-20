@@ -73,3 +73,9 @@ At implementation commit `5b9e99a`, typecheck, lint, 43 Vitest tests across four
 Full and production-only npm audits reported zero vulnerabilities. Gitleaks reported zero findings in staged changes, Git history and the built web assets. An independent byte comparison found zero matches for the three configured credentials in the staged files and the browser build.
 
 The compiled API accepted a replay of the actual Codex source and returned its single persisted pending event over HTTP. OpenCode's first model step exited before invoking a tool. The activity evidence includes no recipient event. [Sanitized live results and synthetic coverage](evidence/phase-03-handoff.json).
+
+## Phase 03 OpenCode resume · 2026-12-20
+
+The installed OpenCode 2.4.2 CLI listed twelve free model identifiers. One attempt with `opencode/flint-40b-free` returned `provider.no-route` before a tool call. One attempt with `opencode/big-pickle` returned HTTP 429 `provider.free-limit` before a tool call. The compiled API returned the same one-event pending history before and after each attempt. Native Geniffy fetch, API retrieval and acknowledgement were not executed by OpenCode. The model inventory is a catalog and does not prove service access. [Sanitized outcome](evidence/phase-03-open-code-resume.json).
+
+The full 43-test suite, typecheck, lint and production build passed. The tests include exact acknowledgement replay and conflicting-receipt HTTP 409. Full and production npm audits returned zero findings. Git history Gitleaks found no secrets.

@@ -1,0 +1,63 @@
+{
+  "dateUtc": "2026-12-20",
+  "startingMain": "3dee4dcc74ee139b1d4d1410caa21bdd1fc13a75",
+  "handoffId": "f91d6c863b4947b3a7c31eefd8e14beb",
+  "method": "Two isolated OpenCode standalone sessions using the existing scoped OpenCode credential. The local API used the compiled backend and existing SQLite activity index. No handoff creation request was sent.",
+  "modelInventory": [
+    "opencode/big-pickle",
+    "opencode/deepseek-v4.1-flash-free",
+    "opencode/flint-40b-free",
+    "opencode/hy4-flash-free",
+    "opencode/iceman-free",
+    "opencode/mimo-v2.6-flash-free",
+    "opencode/nemotron-3.5-lightning-free",
+    "opencode/nemotron-3.5-super-vl-free",
+    "opencode/seaglass-alpha-free",
+    "opencode/subq-savant-1.4-free",
+    "opencode/tidepool-alpha-free",
+    "opencode/tinsel-alpha-free"
+  ],
+  "attempts": [
+    {
+      "model": "opencode/flint-40b-free",
+      "observedAtUtc": "2026-12-20T08:23:04Z",
+      "exitCode": 1,
+      "providerError": "provider.no-route",
+      "providerMessage": "Model unavailable: opencode/flint-40b-free",
+      "toolCalls": 0
+    },
+    {
+      "model": "opencode/big-pickle",
+      "observedAtUtc": "2026-12-20T08:23:28Z",
+      "exitCode": 1,
+      "providerError": "provider.free-limit",
+      "httpStatus": 429,
+      "providerMessage": "Free usage limit reached",
+      "toolCalls": 0
+    }
+  ],
+  "compiledBackendBeforeAndAfter": {
+    "eventCount": 1,
+    "state": "pending",
+    "sequence": 1,
+    "agent": "codex",
+    "recipient": "opencode",
+    "sourceId": "f91d6c863b4947b3a7c31eefd8e14beb",
+    "occurredAtUtc": "2026-12-20T08:04:11.158Z"
+  },
+  "nativeGeniffyFetch": "Not reached by OpenCode. Neither model executed a tool.",
+  "acknowledgementSource": null,
+  "apiRetrievalAndAcknowledgement": "Not reached by OpenCode.",
+  "idempotencyAndConflict": "The existing automated API suite passed. Live acknowledgement replay and conflict remain unverified until a genuine OpenCode receipt exists.",
+  "regression": {
+    "testsPassed": 43,
+    "typecheck": "passed",
+    "lint": "passed",
+    "productionBuild": "passed"
+  },
+  "security": {
+    "fullNpmAuditFindings": 0,
+    "productionNpmAuditFindings": 0,
+    "gitleaksHistoryFindings": 0
+  }
+}

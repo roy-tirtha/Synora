@@ -1,5 +1,11 @@
 # Project status
 
+## Phase 03 live acknowledgement resume · 2026-12-20
+
+The clean local and GitHub main refs matched `3dee4dcc74ee139b1d4d1410caa21bdd1fc13a75` before this attempt. The installed OpenCode 2.4.2 listed twelve free model identifiers. An isolated `opencode/flint-40b-free` session returned `provider.no-route` before tool use. One isolated `opencode/big-pickle` session returned HTTP 429 `provider.free-limit` before tool use. Neither fetched the handoff through native Geniffy MCP or created a receipt. The compiled backend reported the same single pending event before and after. No handoff creation request was sent. [Sanitized evidence](docs/evidence/phase-03-open-code-resume.json).
+
+The 43 tests, typecheck, lint and production build passed. Both npm audits and Git history Gitleaks reported zero findings. The existing tests exercise idempotent acknowledgement and HTTP 409 for conflicting receipts. Live receipt retry and conflict checks await a genuine OpenCode acknowledgement. Phase 03 live acceptance remains pending.
+
 ## Phase 03 · 2026-12-20
 
 **Backend implemented and tested. Live OpenCode acknowledgement pending.** Clean local main and GitHub main matched `79c8c87c4db2dff24fc5df859ad723430489d43e` at the start. Phase 03 was authorized independently of the open Phase 02 Human Review gate.
