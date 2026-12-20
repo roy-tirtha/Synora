@@ -1,0 +1,46 @@
+{
+  "dateUtc": "2026-12-20",
+  "startingMain": "79c8c87c4db2dff24fc5df859ad723430489d43e",
+  "implementationMain": "5b9e99a1983193a3f0e3eecc7db3e2428df7c3cc",
+  "live": {
+    "space": "synora",
+    "project": "Synora",
+    "material": "Consented synthetic retry fixture, using the live provider and local API.",
+    "codexCapture": "native scoped MCP remember",
+    "activityResponse": {
+      "events": [
+        {
+          "sequence": 1,
+          "handoffId": "f91d6c863b4947b3a7c31eefd8e14beb",
+          "state": "pending",
+          "agent": "codex",
+          "recipient": "opencode",
+          "model": "GPT-6",
+          "task": "phase03-ack-fixture",
+          "sourceId": "f91d6c863b4947b3a7c31eefd8e14beb",
+          "occurredAt": "2026-12-20T08:04:11.158Z"
+        }
+      ],
+      "nextAfter": null
+    },
+    "compiledApiReplay": "POST /api/handoffs and filtered GET /api/activity both returned 200. The original event and timestamp matched.",
+    "openCode": {
+      "integration": "standalone CLI, isolated configuration and existing scoped credential",
+      "model": "opencode/deepseek-v4.1-flash-free",
+      "exitCode": 1,
+      "toolCalls": 0,
+      "providerMessage": "Free usage limit reached.",
+      "acknowledgementSource": null,
+      "outcome": "Developer chose to leave the acknowledgement pending."
+    },
+    "review": { "operation": "findings", "statusFilter": "open", "readCount": 1, "waiting": 0, "findings": [] },
+    "checkpointSource": "b7dba589b6e243abbd48746dda5ad47a"
+  },
+  "automated": {
+    "sourceReader": "in-test double",
+    "storage": "real temporary SQLite",
+    "newPhase03TestsPassed": 16,
+    "totalTestsPassed": 43,
+    "terminalStatesExercised": ["completed", "failed"]
+  }
+}

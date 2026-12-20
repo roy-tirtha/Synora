@@ -65,3 +65,11 @@ Wall time runs from process launch to exit, including standalone startup. Steps 
 The memory-on run used three calls for briefing, search and exact-source fetch. Both agents made a single passing edit. This pair demonstrated context transfer and avoided the two known dead ends in the memory-on session. It showed no performance or retry savings for this small fixture. [Sanitized event order, fixture hashes and test counts](evidence/phase-02-handoff.json).
 
 The original exploratory control at `334e8a3` passed 5/5 in 20.93 seconds with seven steps and 11 calls. A later exploratory rerun searched local configuration from the memory-off condition. Those measurements are excluded from the bounded pair. The earlier native OpenCode handoff recorded its acknowledgement in Geniffy as `source:ada015c699b94dc0b4a430ef926c940f`.
+
+## Phase 03 verification · 2026-12-20
+
+At implementation commit `5b9e99a`, typecheck, lint, 43 Vitest tests across four suites and the production build passed. The 16 new cases send HTTP request objects through the handoff route with a synthetic source reader and real temporary SQLite files. They cover both terminal outcomes, restart, duplicate and conflicting receipts, source drift, competing database writers, identity, input boundaries, provider failures and cursor pagination. The previous retry fixture replay reproduced 2/5, 3/5, 3/5 and 5/5. Installed Chrome reached the development page, the Vite proxy and the live API. Direct and proxied health returned HTTP 200.
+
+Full and production-only npm audits reported zero vulnerabilities. Gitleaks reported zero findings in staged changes, Git history and the built web assets. An independent byte comparison found zero matches for the three configured credentials in the staged files and the browser build.
+
+The compiled API accepted a replay of the actual Codex source and returned its single persisted pending event over HTTP. OpenCode's first model step exited before invoking a tool. The activity evidence includes no recipient event. [Sanitized live results and synthetic coverage](evidence/phase-03-handoff.json).

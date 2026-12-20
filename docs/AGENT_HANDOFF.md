@@ -8,6 +8,8 @@
 
 **Pending.** OpenCode exited on its provider's free usage limit before any tool call. Phase 02 Human Review still awaits a genuine candidate and an item-specific decision. The Phase 03 read-only check found zero open findings. Phase 04 and frontend design await separate authorization.
 
+Geniffy checkpoint source `b7dba589b6e243abbd48746dda5ad47a` records the published implementation and remaining gates. [Live event, OpenCode outcome and Review check](evidence/phase-03-handoff.json).
+
 ## Phase 02 handoff
 
 ## Done
