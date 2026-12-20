@@ -3,6 +3,7 @@ import { HEALTH_PATH } from '@synora/contracts'
 import type { HealthResponse } from '@synora/contracts'
 import { handoffRoute, openStore } from './handoff-api.ts'
 import type { Handoffs } from './handoffs.ts'
+import { uiRoute } from './ui-api.ts'
 
 const health = {
   service: 'synora-api',
@@ -15,6 +16,11 @@ export function createApiServer(env = process.env) {
   const server = createServer((request, response) => {
     response.setHeader('Content-Type', 'application/json; charset=utf-8')
     response.setHeader('Cache-Control', 'no-store')
+
+    if (/^\/api\/ui(?:\/|$|\?)/.test(request.url ?? '')) {
+      void uiRoute(request, response, () => store ??= openStore(env), env)
+      return
+    }
 
     if (/^\/api\/(handoffs|activity)(?:[/?]|$)/.test(request.url ?? '')) {
       void handoffRoute(request, response, () => store ??= openStore(env), env)

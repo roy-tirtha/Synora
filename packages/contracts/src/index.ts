@@ -268,3 +268,157 @@ export interface HandoffResponse { event: HandoffActivity }
 export interface RetrievedHandoff extends HandoffResponse { context: HandoffNote }
 export interface HandoffHistory { events: HandoffActivity[]; nextAfter: number | null }
 export interface HandoffApiError { error: string }
+
+/** Browser-facing UI contracts served under /api/ui/* without exposing agent or provider credentials. */
+export interface UiProviderStatus {
+  provider: 'geniffy'
+  state: 'ready' | 'unconfigured' | 'unavailable'
+  space: string
+  project: string
+  checkedAt: Timestamp
+  errorCode?: IntegrationErrorCode
+  message?: string
+  retryable?: boolean
+  requestId?: string
+}
+
+export interface UiAgentSummary {
+  id: string
+  name: string
+  kind: Agent['kind'] | 'claude-code' | 'gemini-cli' | 'openai' | 'claude' | 'gemini'
+  version?: string
+  status: 'connected' | 'quota-blocked' | 'active' | 'unverified' | 'planned'
+  keyConfigured: boolean
+  receiveMode: IntegrationMode
+  collectMode: IntegrationMode
+  inspectMode: IntegrationMode
+  mcpMode: IntegrationMode
+  mcpToolsCount: number
+  models: string[]
+  note: string
+}
+
+export interface UiRepoSummary {
+  owner: string
+  name: string
+  branch: string
+  headSha: string
+  remoteUrl: string
+}
+
+export interface UiStatusResponse {
+  provider: UiProviderStatus
+  repo: UiRepoSummary
+  agents: UiAgentSummary[]
+  credentials: {
+    backendConfigured: boolean
+    codexConfigured: boolean
+    opencodeConfigured: boolean
+  }
+  sqlite: {
+    configured: boolean
+    eventCount: number
+  }
+}
+
+export interface UiMemorySourceRef {
+  id: string | null
+  title: string
+  kind: string
+  at: string | null
+}
+
+export interface UiMemoryItem {
+  id: number
+  text: string
+  kind: string
+  status: string
+  saidAt: string | null
+  learnedAt: string | null
+  source: UiMemorySourceRef | null
+}
+
+export interface UiMemoryPage {
+  memories: UiMemoryItem[]
+  total: number
+  next: number | null
+  requestId?: string
+}
+
+export interface UiMemoryDetail {
+  memory: UiMemoryItem
+  quote: string | null
+  history: Array<Record<string, unknown>>
+  requestId?: string
+}
+
+export interface UiBriefingResponse {
+  briefing: string
+  memories: UiMemoryItem[]
+  lessons: Array<Record<string, unknown>>
+  attempts: Array<Record<string, unknown>>
+  requestId?: string
+}
+
+export interface UiReviewOverview {
+  reviewFirst: boolean
+  waiting: number
+  items: Array<Record<string, unknown>>
+  findings: Array<Record<string, unknown>>
+  skills: Array<Record<string, unknown>>
+  requestId?: string
+}
+
+export interface UiSourceDetail {
+  id: string
+  title: string
+  status: 'reading' | 'waiting' | 'learned' | 'failed'
+  addedAt: string | null
+  text: string
+  parsedKind: 'handoff' | 'receipt' | 'note'
+  handoffNote?: HandoffNote
+  handoffReceipt?: HandoffReceipt
+  requestId?: string
+}
+
+export interface UiEvidenceSummary {
+  phase02: {
+    fixtureCommit: string
+    off: { wallSeconds: number; steps: number; calls: number; passed: number; total: number }
+    on: { wallSeconds: number; steps: number; calls: number; passed: number; total: number; sourceId: string; skippedFailures: number }
+    savingsOffMinusOn: { wallSeconds: number; steps: number; calls: number }
+    codexSourceId: string
+    opencodeAckSourceId: string
+  }
+  phase03: {
+    handoffId: string
+    pendingTimestamp: string
+    openCodeAttempts: Array<{ model: string; observedAtUtc: string; error: string; httpStatus?: number }>
+  }
+}
+
+export interface UiNoteCaptureRequest {
+  title: string
+  text: string
+  confirmed: boolean
+}
+
+export interface UiCorrectMemoryRequest {
+  text: string
+  confirmed: boolean
+}
+
+export interface UiCaptureResponse {
+  source: {
+    id: string
+    title: string
+    status: 'reading' | 'waiting' | 'learned' | 'failed'
+    addedAt: string | null
+  }
+  requestId?: string
+}
+
+export interface UiCorrectionResponse {
+  result: Record<string, unknown>
+  requestId?: string
+}
