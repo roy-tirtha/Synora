@@ -373,7 +373,7 @@ export function AgentManagerPage({ store }: { store: SynoraStore }): JSX.Element
 
               {selected.id === 'opencode' ? (
                 <div className="tbl">
-                  <div className="tbl-row head" style={{ gridTemplateColumns: 'minmax(0,1fr) 138px 54px' }}>
+                  <div className="tbl-row head" style={{ gridTemplateColumns: 'minmax(0,1fr) 158px 46px' }}>
                     <span>Observed Model</span>
                     <span>Error Code</span>
                     <span>Calls</span>
@@ -382,12 +382,12 @@ export function AgentManagerPage({ store }: { store: SynoraStore }): JSX.Element
                     <div
                       key={m.model}
                       className="tbl-row mono"
-                      style={{ gridTemplateColumns: 'minmax(0,1fr) 138px 54px', fontSize: 10.8 }}
+                      style={{ gridTemplateColumns: 'minmax(0,1fr) 158px 46px', fontSize: 10.6 }}
                     >
                       <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                         {m.model.replace('opencode/', '')}
                       </span>
-                      <span style={{ color: 'var(--coral-ink)' }}>
+                      <span style={{ color: 'var(--coral-ink)', whiteSpace: 'nowrap' }}>
                         {m.errorCode.replace('HTTP 429 ', '429 ')}
                       </span>
                       <span>{m.toolCalls}</span>

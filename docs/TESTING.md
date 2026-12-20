@@ -78,4 +78,10 @@ The compiled API accepted a replay of the actual Codex source and returned its s
 
 The installed OpenCode 2.4.2 CLI listed twelve free model identifiers. One attempt with `opencode/flint-40b-free` returned `provider.no-route` before a tool call. One attempt with `opencode/big-pickle` returned HTTP 429 `provider.free-limit` before a tool call. The compiled API returned the same one-event pending history before and after each attempt. Native Geniffy fetch, API retrieval and acknowledgement were not executed by OpenCode. The model inventory is a catalog and does not prove service access. [Sanitized outcome](evidence/phase-03-open-code-resume.json).
 
+## Phase 04B production UI & `/api/ui/*` verification · 2026-12-20
+
+- **Automated checks**: `npm run typecheck`, `npm run lint` (`oxlint`: 0 warnings, 0 errors across 34 files), `npm test` (48/48 across 5 suites, adding 5 integration suites in `apps/api/src/ui-api.test.ts` covering loopback/origin guards, confirmation-required mutations, secret non-exposure, and sanitized `503` mapping), and `npm run build` (`vite` 28.24 kB CSS / 409.29 kB JS) all exited `0`.
+- **Live browser & responsive QA**: Against running `npm run dev:api` (`127.0.0.1:4310`) and `npm run dev:web` (`127.0.0.1:5173`), `SYNORA_CHROMIUM_EXECUTABLE='/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' npm run test:e2e` passed (`PASS Browser → Vite proxy → live Synora API`). Headless Google Chrome verified all eight production pages across `1440×900`, `1280×800`, and `1024×700`, Light and Dark themes, Reduced Motion toggle, `⌘K` search dialog, genuine `Pending` handoff preservation, and exact Phase 02 benchmark figures with `0` console/page errors and `0` horizontal overflow.
+- **Security scans**: Gitleaks found `0` leaks in staged changes and built `apps/web/dist` assets (`437 KB`).
+
 The full 43-test suite, typecheck, lint and production build passed. The tests include exact acknowledgement replay and conflicting-receipt HTTP 409. Full and production npm audits returned zero findings. Git history Gitleaks found no secrets.

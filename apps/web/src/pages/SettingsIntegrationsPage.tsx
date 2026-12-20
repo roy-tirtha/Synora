@@ -22,7 +22,7 @@ function maskKeyStatus(configured: boolean, envVarName: string): string {
 export function SettingsIntegrationsPage({ store }: { store: SynoraStore }): JSX.Element {
   const [openDrawers, setOpenDrawers] = useState<Record<string, boolean>>({
     geniffy: true,
-    'local-api': true,
+    'local-api': false,
     'ai-providers': false,
     'coding-agents': false,
     mcp: false,

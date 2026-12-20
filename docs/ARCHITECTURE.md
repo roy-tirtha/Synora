@@ -73,3 +73,19 @@ All mutations return HTTP 200 with the accepted event. An exact replay returns t
 The API binds to loopback. An agent CLI supplies its existing scoped key in an Authorization bearer header to the local process. The backend matches it to the configured Codex or OpenCode credential and uses its separate backend key for provider reads. Keep all three in the trusted local launcher. Browser-origin requests are rejected. The model field is agent-reported. A retrieved event means the API fetched and prepared the context for delivery. The separate acknowledgement records the recipient's explicit confirmation.
 
 Geniffy owns the note and receipt text. A private SQLite directory at the repository root (`.synora/`, overridable with `SYNORA_ACTIVITY_DIR`) holds the local activity index. The database name derives from the configured space and effective project label. Each event records its actor, recipient, model, task, UTC time, state, source ID and content digest. A SQLite write transaction checks the current state and inserts a unique handoff/state pair. Back up the local index to preserve observation timestamps. Registering a source on another machine starts a new local timeline.
+
+## Phase 04B UI API & React workbench
+
+Browser views connect through `/api/ui/*` ([ui-api.ts](../apps/api/src/ui-api.ts)) without touching `/api/health` or agent-bearer routes (`/api/handoffs/*`, `/api/activity`). `/api/ui/*` enforces loopback `Host` (`127.0.0.1` / `localhost`) and same-origin `Origin` validation, calls Geniffy lazily using server-side `GENIFFY_BACKEND_KEY`, and requires `{ confirmed: true }` for human-confirmed `POST /api/ui/memories` and `POST /api/ui/memories/:id/correct` mutations.
+
+| Method and route | Purpose |
+| --- | --- |
+| `GET /api/ui/status` | Provider readiness (`ready` / `unconfigured` / `unavailable`), repo metadata, SQLite event count, and agent capability summaries (masked key presence only) |
+| `GET /api/ui/memories` & `GET /api/ui/memories/:id` | List/search Geniffy memories and inspect quote + correction history |
+| `POST /api/ui/briefing` | Run task-cued Geniffy briefing (`cue` validated up to 4,000 chars) |
+| `POST /api/ui/memories` & `POST /api/ui/memories/:id/correct` | Human-confirmed manual capture and memory correction (`confirmed: true` required) |
+| `GET /api/ui/review` | Read-only Review queue, findings, and learned skills |
+| `GET /api/ui/activity` & `GET /api/ui/sources/:id` | Read-only SQLite handoff timeline and parsed Geniffy handoff/receipt sources |
+| `GET /api/ui/evidence` | Sanitized Phase 02 benchmark and Phase 03 OpenCode attempt summaries |
+
+The React + TypeScript frontend ([apps/web/src/App.tsx](../apps/web/src/App.tsx)) implements eight pages (`Workspace`, `Memory`, `Agents`, `Tasks`, `Handoffs`, `Review`, `Activity`, `Settings`) over a lightweight 2.5D SVG component system ([IsoPrimitives.tsx](../apps/web/src/components/IsoPrimitives.tsx)), Light Paper / Dark Ink CSS tokens, `prefers-reduced-motion` + hidden-tab pause, and `⌘K` command search.

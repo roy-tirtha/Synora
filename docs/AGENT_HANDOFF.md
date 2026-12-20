@@ -1,5 +1,13 @@
 # Cross-agent handoff
 
+## Phase 04B production frontend & live UI integration · 2026-12-20
+
+**Done.** Implemented `@synora/contracts` UI DTOs, loopback/same-origin guarded `/api/ui/*` endpoints (`apps/api/src/ui-api.ts`), 5 new API integration tests (`apps/api/src/ui-api.test.ts`), and the full 8-page 2.5D React + Vite frontend (`apps/web/src/App.tsx`, `api/client.ts`, `state/useSynoraStore.ts`, `components/*`, `pages/*`). Verified `typecheck`, `oxlint` (0 warnings/errors), 48/48 Vitest tests, production build, `tests/e2e/health.mjs`, multi-viewport Chrome QA (`1440×900`, `1280×800`, `1024×700`, Light/Dark, Reduced Motion, 0 console/page errors), `npm audit`, and Gitleaks.
+
+**Next.** Complete final hackathon submission deliverables: (1) execute live Phase 03 OpenCode retrieval & acknowledgement of `f91d6c863b4947b3a7c31eefd8e14beb` once an OpenCode model is accessible; (2) complete the per-finding Human Review verification (`MEM-08` / `HC-07`) when a genuine pending synthetic finding appears; (3) record the 3-minute submission video, verify two-person roster & portal cutoff (`HC-12..HC-14`), and submit the organizer feedback form.
+
+**Pending.** Live `GENIFFY_BACKEND_KEY` verification in the running UI server when keys are loaded in launcher env (`dev:api` tested cleanly in `unconfigured` + synthetic modes); Phase 02 Human Review (`review_first: false`, `0` open findings) and Phase 03 OpenCode acknowledgement (`f91d6c863b4947b3a7c31eefd8e14beb`) remain open.
+
 ## Phase 04A.2 design & context recovery · 2026-12-20
 
 **Done.** Antigravity verified the live `geniffy-synora` MCP connection (15 tools) and recovered Synora context (`b7dba589b6e243abbd48746dda5ad47a`, `f91d6c863b4947b3a7c31eefd8e14beb`, `3ab43137d5c04e6dbb358916b5d9c98c`, `ada015c699b94dc0b4a430ef926c940f`, and correction `41895` → `42760`/`42761`). Completed Phase 04A and Phase 04A.2 design deliverables outside the repository: reference analysis of the three approved websites (Protocol Explorer excluded), a 2.5D interactive 8-page HTML prototype verified across `1440×900`, `1280×800`, and `1024×700` (Light/Dark + reduced motion), eight `1440×900` screenshots, a 111-frame MP4 walkthrough, a before/after comparison, and a Phase 04B implementation plan. Application source code (`apps/*`, `packages/*`) was not modified.

@@ -1,5 +1,14 @@
 # Project status
 
+## Phase 04B production frontend & `/api/ui/*` integration · 2026-12-20
+
+**Phase 04B implemented, browser-verified, and pushed.** After explicit developer approval of Phase 04A.2, Synora's production React + TypeScript frontend and browser-safe `/api/ui/*` backend layer were implemented across Milestones 1 (`108e022`) and 2 (`3cc9e93`) and verified against live loopback API + Vite proxy + Google Chrome.
+
+- **Backend & Contracts (`packages/contracts`, `apps/api/src/ui-api.ts`, `apps/api/src/server.ts`)**: Added typed UI DTOs (`UiStatusResponse`, `UiMemoryPage`, `UiMemoryDetail`, `UiBriefingResponse`, `UiReviewOverview`, `UiSourceDetail`, `UiEvidenceSummary`, `UiCaptureResponse`, `UiCorrectionResponse`) and loopback/same-origin guarded `/api/ui/*` endpoints using server-side `GENIFFY_BACKEND_KEY`. Confirmation gates (`confirmed: true`) protect `POST /api/ui/memories` and `POST /api/ui/memories/:id/correct`. Existing `/api/health`, `/api/handoffs/*`, and `/api/activity` agent routes remain untouched.
+- **Production Frontend (`apps/web/src/`)**: Implemented the Light Paper / Dark Ink token system, lightweight 2.5D SVG architecture primitives (`IsoMainBrain`, `IsoVault`, `IsoPackage`, `IsoGate`, `IsoNode`, `IsoWire`), collapsed `TechInspector` panels, `⌘K` search, and all eight pages (`Workspace`, `Memory`, `Agents`, `Tasks`, `Handoffs`, `Review`, `Activity`, `Settings`).
+- **Verification**: `npm run typecheck`, `npm run lint` (`oxlint`: 0 warnings, 0 errors across 34 files), `npm test` (48/48 across 5 suites including `ui-api.test.ts`), `npm run build` (`vite` 28.24 kB CSS / 409.29 kB JS), `npm run test:e2e` (`tests/e2e/health.mjs`), Playwright multi-viewport QA (`1440×900`, `1280×800`, `1024×700`, Light/Dark themes, Reduced Motion, `0` browser console/page errors, `0` overflow), 8 production screenshots, a 95-frame MP4 walkthrough, `npm audit`, and Gitleaks (`0` findings across staged changes and built assets) all passed.
+- **Open gates preserved**: Phase 02 Human Review (`review_first: false`, `0` open findings) and Phase 03 live OpenCode acknowledgement (`f91d6c863b4947b3a7c31eefd8e14beb` `pending`) remain unfabricated.
+
 ## Phase 04A.2 interactive design checkpoint · 2026-12-20
 
 **Phase 04A / 04A.2 design and context recovery complete. Production code remains untouched at `a90264e` awaiting Phase 04B approval.**

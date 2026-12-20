@@ -152,6 +152,17 @@ export function HandoffCentrePage({ store }: { store: SynoraStore }): JSX.Elemen
   })
 
   useEffect(() => {
+    if (store.statusLoading && refreshNonce === 0) return
+    if (store.status?.provider.state === 'unconfigured' && refreshNonce === 0) {
+      setSourceFetch({
+        status: 'error',
+        sourceId: inspectedSourceId,
+        detail: null,
+        errorCode: 'not-configured',
+        errorMessage: 'Geniffy backend key not configured in server environment.',
+      })
+      return
+    }
     const controller = new AbortController()
     setSourceFetch({
       status: 'loading',
@@ -188,7 +199,7 @@ export function HandoffCentrePage({ store }: { store: SynoraStore }): JSX.Elemen
       })
 
     return () => controller.abort()
-  }, [inspectedSourceId, refreshNonce])
+  }, [inspectedSourceId, refreshNonce, store.statusLoading, store.status?.provider.state])
 
   const item = useMemo<ResolvedHandoffView>(() => {
     const liveDemo = store.demoData.handoffs.live

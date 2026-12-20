@@ -183,10 +183,17 @@ export function MemoryExplorerPage({ store }: { store: SynoraStore }): JSX.Eleme
   }, [selectedId])
 
   useEffect(() => {
+    if (store.statusLoading) return
+    if (status?.provider.state === 'unconfigured') {
+      setMemError('Geniffy backend credentials are not configured in the server environment (not-configured).')
+      setLiveMemories(null)
+      setLiveTotal(null)
+      return
+    }
     void loadMemories()
-    // Initial fetch on mount
+    // Initial fetch once status resolves
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, [store.statusLoading, status?.provider.state])
 
   const loadDetail = useCallback(async (id: number) => {
     if (!liveMemories) {

@@ -50,6 +50,17 @@ export function HumanReviewPage({ store }: { store: SynoraStore }): JSX.Element 
   })
 
   useEffect(() => {
+    if (store.statusLoading && refreshNonce === 0) return
+    if (store.status?.provider.state === 'unconfigured' && refreshNonce === 0) {
+      setReviewFetch({
+        status: 'error',
+        data: null,
+        errorCode: 'not-configured',
+        errorMessage: 'Geniffy backend key is not configured in server env.',
+        requestId: null,
+      })
+      return
+    }
     const controller = new AbortController()
     setReviewFetch({
       status: 'loading',
@@ -87,7 +98,7 @@ export function HumanReviewPage({ store }: { store: SynoraStore }): JSX.Element 
       })
 
     return () => controller.abort()
-  }, [refreshNonce])
+  }, [refreshNonce, store.statusLoading, store.status?.provider.state])
 
   const fallbackReview = store.demoData.review
   const liveData = reviewFetch.status === 'ready' ? reviewFetch.data : null
@@ -217,46 +228,48 @@ export function HumanReviewPage({ store }: { store: SynoraStore }): JSX.Element 
 
   return (
     <section className="page active p-review" aria-label="Human Review & Correction">
-      <div
-        className="callout callout-coral"
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'space-between',
-          gap: 12,
-          flexWrap: 'wrap',
-          padding: '10px 14px',
-        }}
-      >
-        <div>
-          <strong>Human Review Gate Remains Open</strong>
-          Geniffy space <code>synora</code> currently reports{' '}
-          <code>review_first: {String(reviewFirst)}</code> (no public setter available) and{' '}
-          <code>{openFindingsCount}</code> open cross-session proposals. Synora never auto-approves,
-          simulates, or fabricates a human acceptance.
+      <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+        <div
+          className="callout callout-coral"
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 12,
+            flexWrap: 'wrap',
+            padding: '10px 14px',
+          }}
+        >
+          <div>
+            <strong>Human Review Gate Remains Open</strong>
+            Geniffy space <code>synora</code> currently reports{' '}
+            <code>review_first: {String(reviewFirst)}</code> (no public setter available) and{' '}
+            <code>{openFindingsCount}</code> open cross-session proposals. Synora never auto-approves,
+            simulates, or fabricates a human acceptance.
+          </div>
+          <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+            {reviewStatusBadge}
+            <span className="tag tag-amber">Human Decision Required in Provider</span>
+            <button
+              type="button"
+              className="btn btn-sm btn-subtle"
+              onClick={() => setRefreshNonce((n) => n + 1)}
+              disabled={reviewFetch.status === 'loading'}
+            >
+              Refresh
+            </button>
+          </div>
         </div>
-        <div style={{ display: 'inline-flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-          {reviewStatusBadge}
-          <span className="tag tag-amber">Human Decision Required in Provider</span>
-          <button
-            type="button"
-            className="btn btn-sm btn-subtle"
-            onClick={() => setRefreshNonce((n) => n + 1)}
-            disabled={reviewFetch.status === 'loading'}
-          >
-            Refresh
-          </button>
-        </div>
-      </div>
 
-      {reviewFetch.status === 'error' ? (
-        <div className="callout callout-amber" style={{ padding: '8px 12px' }}>
-          <strong>Live Review Endpoint Notice ({reviewFetch.errorCode ?? 'unavailable'})</strong>
-          {reviewFetch.errorMessage ?? 'Live /api/ui/review is unavailable.'} Displaying last
-          verified read-only space state (<code>review_first: false</code>, <code>0</code> open
-          findings, <code>{fallbackReview.waitingCount}</code> waiting).
-        </div>
-      ) : null}
+        {reviewFetch.status === 'error' ? (
+          <div className="callout callout-amber" style={{ padding: '7px 12px' }}>
+            <strong>Live Review Endpoint Notice ({reviewFetch.errorCode ?? 'unavailable'})</strong>
+            {reviewFetch.errorMessage ?? 'Live /api/ui/review is unavailable.'} Displaying last
+            verified read-only space state (<code>review_first: false</code>, <code>0</code> open
+            findings, <code>{fallbackReview.waitingCount}</code> waiting).
+          </div>
+        ) : null}
+      </div>
 
       <div className="review-split">
         <div className="card graph-surface" style={{ gap: 10 }}>
