@@ -1,5 +1,15 @@
 # Testing
 
+## Phase 05 live acceptance · 2026-12-20
+
+From the existing Synora launcher environment, `npm run geniffy:check -- backend`, `-- codex`, and `-- opencode` all passed limited-key identity, named-space reads and alternate-space denial. No key values were printed. The dedicated `synora-geniffy` MCP returned a live task-cued briefing and the read-only findings query returned zero open findings. The loopback API's `/api/ui/status` separately reported authenticated provider `ready`. A sandbox-only DNS failure (`ENOTFOUND`) was resolved by running the backend check outside that sandbox; credentials were unchanged.
+
+With `npm run dev:api` and `npm run dev:web` running, `node tests/e2e/phase05.mjs` passed against installed Chrome through Playwright and Chrome DevTools Protocol. It covers all eight production pages at `1440×900`, `1280×800`, and `1024×700`, in both themes (48 cases). It checks live `/api` network requests, provider and repository state, memory search, task-cued briefings, correction history, source parsing, pending activity, Review, recorded benchmark, keyboard command search, reduced-motion toggle, retrieval playback, and a simulated `503` provider error with a labeled snapshot fallback. There were zero unexpected console/page errors and zero horizontal overflow. The local test transcript is ignored under `test-results/`; [sanitized evidence](evidence/phase-05-acceptance.json) is committed.
+
+The isolated `ui-api.test.ts` fixtures verify capture/correction confirmation and malformed input before provider writes; no automated test changes a genuine Geniffy memory. OpenCode `opencode/mimo-v2.6-flash-free` returned `READY` on a short canary, then the actual handoff attempt returned HTTP 429 `provider.free-limit` before native MCP tool use. The live API still reported one `pending` event. Stop retries until real model access is available. The existing handoff API tests cover persistent state, exact replay and 409 conflicts using synthetic sources and temporary SQLite files; live receipt replay and conflict are not claimed.
+
+Final command results at this checkpoint: `npm run typecheck`, `npm run lint`, `npm test` (**49/49**), `npm run build`, `npm audit`, and `npm audit --omit=dev` all passed; both audits found zero vulnerabilities. `npm run test:e2e` passed with `SYNORA_CHROMIUM_EXECUTABLE` pointed to installed Chrome. Gitleaks found zero leaks in the production browser bundle (438,249 bytes); staged changes were scanned separately before each commit. The initial plain e2e command could not find Playwright's bundled Chromium, and sandboxed Chrome launch was denied. Using installed Chrome outside the GUI sandbox resolved the environment issue without changing application code.
+
 ## Foundation verification
 
 From the repository root:

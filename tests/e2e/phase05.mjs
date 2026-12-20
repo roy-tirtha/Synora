@@ -50,6 +50,7 @@ try {
         }))
         assert.ok(result.section, `${name} section missing`)
         assert.equal(result.overflow, false, `${name} overflows at ${size.width} ${theme}`)
+        assert.equal(result.theme, theme)
         assert.equal(result.motion, true)
         summary.pages.push({ page: name, width: size.width, height: size.height, theme, section: result.section })
       }
@@ -120,6 +121,26 @@ try {
   await page.waitForResponse((r) => r.url().includes('/api/ui/review') && r.status() === 200)
   await page.locator('nav[aria-label="Primary"] button[data-page="activity"]').click()
   assert.match(await page.locator('main').innerText(), /13\.39|20\.12/)
+
+  await page.locator('nav[aria-label="Primary"] button[data-page="settings"]').click()
+  const motion = page.locator('button.p58-toggle')
+  assert.equal(await motion.getAttribute('aria-pressed'), 'true')
+  await motion.click()
+  assert.equal(await motion.getAttribute('aria-pressed'), 'false')
+  await motion.click()
+  assert.equal(await motion.getAttribute('aria-pressed'), 'true')
+  await page.route(/\/api\/ui\/memories(?:\?|$)/, (route) => route.fulfill({
+    status: 503,
+    contentType: 'application/json',
+    body: JSON.stringify({ error: 'unavailable', retryable: true }),
+  }))
+  await page.locator('nav[aria-label="Primary"] button[data-page="memory"]').click()
+  await page.getByRole('button', { name: 'Search Live' }).click()
+  await page.getByText(/Showing curated Synora snapshot records below/i).first().waitFor()
+  await page.unroute(/\/api\/ui\/memories(?:\?|$)/)
+  assert.ok(errors.every((message) => message.includes('503')))
+  errors.length = 0
+  summary.errorState = 'Memory search displayed a 503 provider notice with recorded fallback'
 
   await page.keyboard.press('ControlOrMeta+k')
   assert.equal(await page.getByRole('dialog', { name: 'Search Synora' }).isVisible(), true)

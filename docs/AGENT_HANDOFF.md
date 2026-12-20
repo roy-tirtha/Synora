@@ -1,5 +1,13 @@
 # Cross-agent handoff
 
+## Phase 05 live acceptance · 2026-12-20
+
+**Done:** Verified clean starting local and GitHub `main` at `6c9a748`; all three existing scoped Geniffy credentials and backend authenticated connection; dedicated Synora MCP briefing; live eight-page browser/API acceptance; isolated capture/correction validation; and source/review/activity/benchmark reads. Fixed agent connection claims and stale live counters, added reproducible Chrome CDP + Playwright acceptance in `tests/e2e/phase05.mjs`, and pushed `5b2458e` with remote SHA match. Sanitized results: [Phase 05 evidence](evidence/phase-05-acceptance.json). Submission documentation: [README](../README.md), [script](DEMO_SCRIPT.md), [checklist](SUBMISSION_CHECKLIST.md).
+
+**Next:** The developer records a three-minute genuine save → return → retrieve → continue video, confirms two-person team registration, completes the official feedback form, and submits by **20 Dec 2026 11:59 PM IST**. If OpenCode model quota later permits, have a real OpenCode process call native Geniffy briefing/search/fetch for `f91d6c863b4947b3a7c31eefd8e14beb`, then the recipient API retrieve route, save its own truthful receipt, and verify replay/conflict/activity without inventing a receipt. If a genuine synthetic Human Review finding appears, present its exact ID and proposal for a separate developer decision before approval.
+
+**Broken or pending:** The new OpenCode task returned HTTP 429 `provider.free-limit` before any tool call after a small canary had succeeded. The API still has one `pending` event and no recipient receipt. Geniffy reports `review_first: false` and zero open findings. Public backend deployment remains out of scope until authentication, authorization, origin/CSRF, and durable storage are designed. The developer has not supplied video, feedback, registration or portal receipts.
+
 ## Phase 04B production frontend & live UI integration · 2026-12-20
 
 **Done.** Implemented `@synora/contracts` UI DTOs, loopback/same-origin guarded `/api/ui/*` endpoints (`apps/api/src/ui-api.ts`), 5 new API integration tests (`apps/api/src/ui-api.test.ts`), and the full 8-page 2.5D React + Vite frontend (`apps/web/src/App.tsx`, `api/client.ts`, `state/useSynoraStore.ts`, `components/*`, `pages/*`). Verified `typecheck`, `oxlint` (0 warnings/errors), 48/48 Vitest tests, production build, `tests/e2e/health.mjs`, multi-viewport Chrome QA (`1440×900`, `1280×800`, `1024×700`, Light/Dark, Reduced Motion, 0 console/page errors), `npm audit`, and Gitleaks.

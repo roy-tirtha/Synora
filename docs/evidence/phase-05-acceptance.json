@@ -1,0 +1,47 @@
+{
+  "observedAtUtc": "2026-12-20T13:47:16Z",
+  "startingMain": "6c9a7480cb2af0c2f5ac74bf222bb52d5225f99c",
+  "interactionMilestone": "5b2458e1b98b6c94c5824c669059d990fc49c4b6",
+  "credentials": {
+    "present": ["backend", "codex", "opencode"],
+    "scopedChecks": "all three passed named-space reads and alternate-space denial",
+    "valuesRecorded": false
+  },
+  "provider": {
+    "space": "synora",
+    "project": "Synora",
+    "authenticatedBackendState": "ready",
+    "liveMemoryTotal": 113,
+    "retryDelaySearchTotal": 50,
+    "oldMemory41895": "struck",
+    "oldMemoryHistoryEntries": 3,
+    "handoffSource": "f91d6c863b4947b3a7c31eefd8e14beb",
+    "handoffSourceStatus": "learned",
+    "reviewFirst": false,
+    "reviewWaiting": 10,
+    "openFindings": 0
+  },
+  "browser": {
+    "method": "Playwright with installed Google Chrome and Chrome DevTools Protocol",
+    "script": "tests/e2e/phase05.mjs",
+    "pages": 8,
+    "viewports": ["1440x900", "1280x800", "1024x700"],
+    "themes": ["light", "dark"],
+    "matrixCases": 48,
+    "horizontalOverflowCases": 0,
+    "unexpectedConsoleOrPageErrors": 0,
+    "verifiedInteractions": ["live memory search", "task-cued briefing", "source provenance", "correction history", "task briefing", "Review", "activity", "benchmark evidence", "theme", "reduced motion", "command search keyboard shortcut", "retrieval playback", "503 fallback notice"],
+    "backendPathsObserved": ["/api/health", "/api/ui/status", "/api/ui/activity", "/api/ui/evidence", "/api/ui/memories", "/api/ui/briefing", "/api/ui/review", "/api/ui/sources/f91d6c863b4947b3a7c31eefd8e14beb"]
+  },
+  "handoff": {
+    "beforeAndAfterOpenCodeAttempt": "one pending Codex event, sequence 1",
+    "modelCanary": "opencode/mimo-v2.6-flash-free returned READY",
+    "nativeHandoffAttempt": "HTTP 429 provider.free-limit before any tool call",
+    "nativeFetch": false,
+    "authenticRecipientReceipt": false,
+    "liveRetryAndConflict": "blocked until an authentic receipt exists; isolated API tests verify idempotent replay and HTTP 409 conflict"
+  },
+  "fixtureValidation": "49 Vitest tests include isolated capture and correction confirmation, invalid input, replay and conflict checks; no genuine memories were changed by automated tests",
+  "submissionDeadline": "2026-12-20 23:59 IST (official extension)",
+  "portalSubmitted": false
+}

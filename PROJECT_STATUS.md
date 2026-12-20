@@ -1,5 +1,15 @@
 # Project status
 
+## Phase 05 live acceptance and submission readiness · 2026-12-20
+
+**Verified:** Starting local and GitHub `main` matched `6c9a7480cb2af0c2f5ac74bf222bb52d5225f99c`. The existing backend, Codex and OpenCode keys were present and passed scoped Geniffy reads plus alternate-space denial. The dedicated Synora MCP briefing returned project context. The running loopback backend authenticated to `synora / Synora` and reported `ready`. Live UI reads returned 113 memories, retry-delay search results, struck memory `41895` with three history entries, learned handoff source `f91d6c86…`, Review `review_first: false` with zero open findings, and one pending handoff event. No genuine memory was changed by automated testing. [Sanitized acceptance evidence](docs/evidence/phase-05-acceptance.json).
+
+**Verified browser and fix:** Chrome via Playwright and DevTools Protocol passed all eight pages at `1440×900`, `1280×800`, `1024×700` in light and dark themes (48 cases), with no overflow or unexpected page/console errors. Live memory search, briefing, task briefing, source and correction reads, Review, benchmark evidence, keyboard search, reduced-motion control, playback and a simulated 503 fallback notice passed. The UI no longer infers a current agent connection from key presence or labels stale counters as live. The interaction milestone `5b2458e1b98b6c94c5824c669059d990fc49c4b6` was pushed and independently matched GitHub main.
+
+**Final QA:** Typecheck, lint, 49/49 isolated tests, production build, Chrome health smoke, both npm audits (zero vulnerabilities), and production-bundle Gitleaks (zero findings) passed. Staged changes receive a separate Gitleaks scan before the documentation milestone. The API remains bound to loopback.
+
+**Pending:** A fresh OpenCode `opencode/mimo-v2.6-flash-free` canary returned `READY`, but the handoff attempt returned HTTP 429 `provider.free-limit` before any MCP tool call. No recipient receipt exists; the same single pending event remained. Live acknowledgement replay and conflict checks await an authentic receipt; isolated tests cover both. Geniffy Human Review has no suitable genuine open finding, and approval-first remains off. The official Buildathon deadline was extended to **20 December 2026, 11:59 PM IST**. The developer still needs to confirm two-person registration, record/upload the three-minute video, complete feedback, and submit the form. See [submission checklist](docs/SUBMISSION_CHECKLIST.md) and [demo script](docs/DEMO_SCRIPT.md).
+
 ## Phase 04B production frontend & `/api/ui/*` integration · 2026-12-20
 
 **Phase 04B implemented, browser-verified, and pushed.** After explicit developer approval of Phase 04A.2, Synora's production React + TypeScript frontend and browser-safe `/api/ui/*` backend layer were implemented across Milestones 1 (`108e022`) and 2 (`3cc9e93`) and verified against live loopback API + Vite proxy + Google Chrome.

@@ -1,5 +1,21 @@
 # System architecture
 
+## Current Phase 05 runtime
+
+```mermaid
+flowchart LR
+  Codex[Codex native MCP] --> G[(Geniffy synora project space)]
+  OpenCode[OpenCode native MCP] --> G
+  Browser[React eight-page workbench] -->|same-origin /api/ui| API[Loopback Node API]
+  API -->|limited backend key| G
+  API --> DB[(Local SQLite handoff index)]
+  Codex -->|local authenticated handoff route| API
+  OpenCode -->|local authenticated handoff route| API
+  Evidence[Recorded synthetic fixture evidence] -.-> Browser
+```
+
+Geniffy is authoritative for memory, sources, skills and correction history. The backend reads it through a limited server key; browser assets contain no key. `/api/ui/status` reports current backend readiness but only masked key presence and recorded capability information for agent processes. The browser labels recorded evidence and simulation separately from live reads. The agent handoff API authenticates local Codex and OpenCode calls and stores an activity index in SQLite. This topology is local-only: a public backend needs a separate authenticated user and project authorization design before exposure.
+
 ## Phase 01 runtime
 
 ```mermaid
