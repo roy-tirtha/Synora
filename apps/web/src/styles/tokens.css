@@ -1,0 +1,116 @@
+:root {
+  --bg: #f3f0e9;
+  --surface: #fbfaf6;
+  --surface-2: #f5f2eb;
+  --surface-3: #ece8de;
+  --line: #e2ddd1;
+  --line-2: #cfc9bc;
+  --edge: #1f1d1a;
+  --ink: #1f1d1a;
+  --ink-2: #47443e;
+  --muted: #787368;
+  --faint: #a7a195;
+
+  --coral: #e8714f;
+  --coral-soft: #fde6dd;
+  --coral-ink: #9c381c;
+
+  --teal: #2e9387;
+  --teal-soft: #d7eeea;
+  --teal-ink: #185c54;
+
+  --sage: #cfe3b2;
+  --sage-soft: #e8efd9;
+  --sage-ink: #2c4a1d;
+
+  --amber: #e0a030;
+  --amber-soft: #fbeecf;
+  --amber-ink: #8a5b0c;
+
+  --code-bg: #24221f;
+  --code-hl: #472c25;
+  --code-ink: #ebe5d9;
+
+  --grid: rgba(31, 29, 26, 0.055);
+  --grid-major: rgba(31, 29, 26, 0.11);
+
+  --sans: "Inter Variable", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --shadow-card: 0 1px 0 rgba(31, 29, 26, 0.04), 0 10px 24px -18px rgba(31, 29, 26, 0.25);
+  --shadow-slab: 3px 3px 0 var(--edge);
+  --shadow-pop: 1.5px 2.5px 0 var(--edge);
+}
+
+:root[data-theme="dark"] {
+  --bg: #141311;
+  --surface: #1c1b18;
+  --surface-2: #22201d;
+  --surface-3: #2a2824;
+  --line: #2d2b27;
+  --line-2: #3b3833;
+  --edge: #a8a194;
+  --ink: #f1ede5;
+  --ink-2: #cbc5b9;
+  --muted: #8d877b;
+  --faint: #5d594f;
+
+  --coral-soft: #2d1b16;
+  --coral-ink: #f6a58a;
+
+  --teal-soft: #162b28;
+  --teal-ink: #6fd0c3;
+
+  --sage: #384e2a;
+  --sage-soft: #222f1b;
+  --sage-ink: #cfe3b2;
+
+  --amber-soft: #2f2513;
+  --amber-ink: #f0be65;
+
+  --code-bg: #0f0e0d;
+  --code-hl: #3a1f1a;
+  --code-ink: #ebe5d9;
+
+  --grid: rgba(241, 237, 229, 0.045);
+  --grid-major: rgba(241, 237, 229, 0.09);
+
+  --shadow-card: 0 1px 0 rgba(0, 0, 0, 0.3), 0 12px 26px -18px rgba(0, 0, 0, 0.7);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+html, body, #root {
+  width: 100%;
+  max-width: 100vw;
+  height: 100dvh;
+  min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: none; cursor: pointer; }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--coral);
+  outline-offset: 2px;
+}
+
+code, pre, .mono, .num, .chip-value, .step-num {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
